@@ -1,6 +1,3 @@
-[env]
-_.source = { path = ".config/mise/scripts/go-mod-env.sh", tools = true }
-
 [tasks."go:mod:tidy:relaxed"]
 description = "Run go mod tidy in relaxed mode for all modules"
 hide = true
