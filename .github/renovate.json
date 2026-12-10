@@ -53,6 +53,11 @@
       "matchManagers": ["mise"],
       "matchPackageNames": ["bluenviron/mediamtx"],
       "overrideDatasource": "github-releases"
+    },
+    {
+      "description": ["Update the ogen generator and runtime together, since generated code needs both at the same version"],
+      "matchDepNames": ["github.com/ogen-go/ogen", "go:github.com/ogen-go/ogen/cmd/ogen"],
+      "groupName": "ogen"
     }
   ]
 }
