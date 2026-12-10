@@ -334,14 +334,6 @@ func (s *AuthMethod) UnmarshalText(data []byte) error {
 	}
 }
 
-type ConfigGlobalGetBadRequest Error
-
-func (*ConfigGlobalGetBadRequest) configGlobalGetRes() {}
-
-type ConfigGlobalGetInternalServerError Error
-
-func (*ConfigGlobalGetInternalServerError) configGlobalGetRes() {}
-
 type ConfigGlobalSetBadRequest Error
 
 func (*ConfigGlobalSetBadRequest) configGlobalSetRes() {}
@@ -350,13 +342,69 @@ type ConfigGlobalSetInternalServerError Error
 
 func (*ConfigGlobalSetInternalServerError) configGlobalSetRes() {}
 
-type ConfigPathDefaultsGetBadRequest Error
+type ConfigInternalUsersAddBadRequest Error
 
-func (*ConfigPathDefaultsGetBadRequest) configPathDefaultsGetRes() {}
+func (*ConfigInternalUsersAddBadRequest) configInternalUsersAddRes() {}
 
-type ConfigPathDefaultsGetInternalServerError Error
+type ConfigInternalUsersAddInternalServerError Error
 
-func (*ConfigPathDefaultsGetInternalServerError) configPathDefaultsGetRes() {}
+func (*ConfigInternalUsersAddInternalServerError) configInternalUsersAddRes() {}
+
+type ConfigInternalUsersDeleteBadRequest Error
+
+func (*ConfigInternalUsersDeleteBadRequest) configInternalUsersDeleteRes() {}
+
+type ConfigInternalUsersDeleteInternalServerError Error
+
+func (*ConfigInternalUsersDeleteInternalServerError) configInternalUsersDeleteRes() {}
+
+type ConfigInternalUsersDeleteNotFound Error
+
+func (*ConfigInternalUsersDeleteNotFound) configInternalUsersDeleteRes() {}
+
+type ConfigInternalUsersGetBadRequest Error
+
+func (*ConfigInternalUsersGetBadRequest) configInternalUsersGetRes() {}
+
+type ConfigInternalUsersGetInternalServerError Error
+
+func (*ConfigInternalUsersGetInternalServerError) configInternalUsersGetRes() {}
+
+type ConfigInternalUsersGetNotFound Error
+
+func (*ConfigInternalUsersGetNotFound) configInternalUsersGetRes() {}
+
+type ConfigInternalUsersListBadRequest Error
+
+func (*ConfigInternalUsersListBadRequest) configInternalUsersListRes() {}
+
+type ConfigInternalUsersListInternalServerError Error
+
+func (*ConfigInternalUsersListInternalServerError) configInternalUsersListRes() {}
+
+type ConfigInternalUsersPatchBadRequest Error
+
+func (*ConfigInternalUsersPatchBadRequest) configInternalUsersPatchRes() {}
+
+type ConfigInternalUsersPatchInternalServerError Error
+
+func (*ConfigInternalUsersPatchInternalServerError) configInternalUsersPatchRes() {}
+
+type ConfigInternalUsersPatchNotFound Error
+
+func (*ConfigInternalUsersPatchNotFound) configInternalUsersPatchRes() {}
+
+type ConfigInternalUsersReplaceBadRequest Error
+
+func (*ConfigInternalUsersReplaceBadRequest) configInternalUsersReplaceRes() {}
+
+type ConfigInternalUsersReplaceInternalServerError Error
+
+func (*ConfigInternalUsersReplaceInternalServerError) configInternalUsersReplaceRes() {}
+
+type ConfigInternalUsersReplaceNotFound Error
+
+func (*ConfigInternalUsersReplaceNotFound) configInternalUsersReplaceRes() {}
 
 type ConfigPathDefaultsPatchBadRequest Error
 
@@ -506,8 +554,10 @@ func (s *Error) SetStatus(val OptErrorStatus) {
 	s.Status = val
 }
 
-func (*Error) authJwksRefreshRes() {}
-func (*Error) infoRes()            {}
+func (*Error) authJwksRefreshRes()       {}
+func (*Error) configGlobalGetRes()       {}
+func (*Error) configPathDefaultsGetRes() {}
+func (*Error) infoRes()                  {}
 
 // Ref: #/components/schemas/ErrorStatus
 type ErrorStatus string
@@ -908,8 +958,9 @@ type GlobalConf struct {
 	API        OptBool   `json:"api"`
 	ApiAddress OptString `json:"apiAddress"`
 	// Deprecated: schema marks this property as deprecated.
-	ApiAllowOrigin      OptNilString                 `json:"apiAllowOrigin"`
-	ApiAllowOrigins     []string                     `json:"apiAllowOrigins"`
+	ApiAllowOrigin OptNilString `json:"apiAllowOrigin"`
+	// Deprecated: schema marks this property as deprecated.
+	ApiAllowOrigins     OptNilStringArray            `json:"apiAllowOrigins"`
 	ApiEncryption       OptBool                      `json:"apiEncryption"`
 	ApiServerCert       OptString                    `json:"apiServerCert"`
 	ApiServerKey        OptString                    `json:"apiServerKey"`
@@ -965,12 +1016,13 @@ type GlobalConf struct {
 	Metrics        OptBool   `json:"metrics"`
 	MetricsAddress OptString `json:"metricsAddress"`
 	// Deprecated: schema marks this property as deprecated.
-	MetricsAllowOrigin    OptNilString `json:"metricsAllowOrigin"`
-	MetricsAllowOrigins   []string     `json:"metricsAllowOrigins"`
-	MetricsEncryption     OptBool      `json:"metricsEncryption"`
-	MetricsServerCert     OptString    `json:"metricsServerCert"`
-	MetricsServerKey      OptString    `json:"metricsServerKey"`
-	MetricsTrustedProxies []string     `json:"metricsTrustedProxies"`
+	MetricsAllowOrigin OptNilString `json:"metricsAllowOrigin"`
+	// Deprecated: schema marks this property as deprecated.
+	MetricsAllowOrigins   OptNilStringArray `json:"metricsAllowOrigins"`
+	MetricsEncryption     OptBool           `json:"metricsEncryption"`
+	MetricsServerCert     OptString         `json:"metricsServerCert"`
+	MetricsServerKey      OptString         `json:"metricsServerKey"`
+	MetricsTrustedProxies []string          `json:"metricsTrustedProxies"`
 	// MoQ server.
 	Moq             OptBool   `json:"moq"`
 	MoqAllowOrigins []string  `json:"moqAllowOrigins"`
@@ -1003,12 +1055,13 @@ type GlobalConf struct {
 	Pprof        OptBool   `json:"pprof"`
 	PprofAddress OptString `json:"pprofAddress"`
 	// Deprecated: schema marks this property as deprecated.
-	PprofAllowOrigin    OptNilString `json:"pprofAllowOrigin"`
-	PprofAllowOrigins   []string     `json:"pprofAllowOrigins"`
-	PprofEncryption     OptBool      `json:"pprofEncryption"`
-	PprofServerCert     OptString    `json:"pprofServerCert"`
-	PprofServerKey      OptString    `json:"pprofServerKey"`
-	PprofTrustedProxies []string     `json:"pprofTrustedProxies"`
+	PprofAllowOrigin OptNilString `json:"pprofAllowOrigin"`
+	// Deprecated: schema marks this property as deprecated.
+	PprofAllowOrigins   OptNilStringArray `json:"pprofAllowOrigins"`
+	PprofEncryption     OptBool           `json:"pprofEncryption"`
+	PprofServerCert     OptString         `json:"pprofServerCert"`
+	PprofServerKey      OptString         `json:"pprofServerKey"`
+	PprofTrustedProxies []string          `json:"pprofTrustedProxies"`
 	// Deprecated: schema marks this property as deprecated.
 	Protocols OptNilGlobalConfProtocolsItemArray `json:"protocols"`
 	// Deprecated: schema marks this property as deprecated.
@@ -1057,14 +1110,20 @@ type GlobalConf struct {
 	RunOnConnect          OptString    `json:"runOnConnect"`
 	RunOnConnectRestart   OptBool      `json:"runOnConnectRestart"`
 	RunOnDisconnect       OptString    `json:"runOnDisconnect"`
+	// Deprecated: schema marks this property as deprecated.
+	ServerCert OptNilString `json:"serverCert"`
+	// Deprecated: schema marks this property as deprecated.
+	ServerKey OptNilString `json:"serverKey"`
 	// SRT server.
-	Srt               OptBool   `json:"srt"`
-	SrtAddress        OptString `json:"srtAddress"`
-	SrtcpAddress      OptString `json:"srtcpAddress"`
-	SrtpAddress       OptString `json:"srtpAddress"`
-	SysLogPrefix      OptString `json:"sysLogPrefix"`
-	UdpMaxPayloadSize OptInt64  `json:"udpMaxPayloadSize"`
-	UdpReadBufferSize OptUint64 `json:"udpReadBufferSize"`
+	Srt                OptBool   `json:"srt"`
+	SrtAddress         OptString `json:"srtAddress"`
+	SrtMinLatency      OptString `json:"srtMinLatency"`
+	SrtcpAddress       OptString `json:"srtcpAddress"`
+	SrtpAddress        OptString `json:"srtpAddress"`
+	SysLogPrefix       OptString `json:"sysLogPrefix"`
+	UdpMaxPayloadSize  OptInt64  `json:"udpMaxPayloadSize"`
+	UdpReadBufferSize  OptUint64 `json:"udpReadBufferSize"`
+	UdpWriteBufferSize OptUint64 `json:"udpWriteBufferSize"`
 	// WebRTC server.
 	Webrtc                OptBool   `json:"webrtc"`
 	WebrtcAdditionalHosts []string  `json:"webrtcAdditionalHosts"`
@@ -1115,7 +1174,7 @@ func (s *GlobalConf) GetApiAllowOrigin() OptNilString {
 }
 
 // GetApiAllowOrigins returns the value of ApiAllowOrigins.
-func (s *GlobalConf) GetApiAllowOrigins() []string {
+func (s *GlobalConf) GetApiAllowOrigins() OptNilStringArray {
 	return s.ApiAllowOrigins
 }
 
@@ -1345,7 +1404,7 @@ func (s *GlobalConf) GetMetricsAllowOrigin() OptNilString {
 }
 
 // GetMetricsAllowOrigins returns the value of MetricsAllowOrigins.
-func (s *GlobalConf) GetMetricsAllowOrigins() []string {
+func (s *GlobalConf) GetMetricsAllowOrigins() OptNilStringArray {
 	return s.MetricsAllowOrigins
 }
 
@@ -1500,7 +1559,7 @@ func (s *GlobalConf) GetPprofAllowOrigin() OptNilString {
 }
 
 // GetPprofAllowOrigins returns the value of PprofAllowOrigins.
-func (s *GlobalConf) GetPprofAllowOrigins() []string {
+func (s *GlobalConf) GetPprofAllowOrigins() OptNilStringArray {
 	return s.PprofAllowOrigins
 }
 
@@ -1689,6 +1748,16 @@ func (s *GlobalConf) GetRunOnDisconnect() OptString {
 	return s.RunOnDisconnect
 }
 
+// GetServerCert returns the value of ServerCert.
+func (s *GlobalConf) GetServerCert() OptNilString {
+	return s.ServerCert
+}
+
+// GetServerKey returns the value of ServerKey.
+func (s *GlobalConf) GetServerKey() OptNilString {
+	return s.ServerKey
+}
+
 // GetSrt returns the value of Srt.
 func (s *GlobalConf) GetSrt() OptBool {
 	return s.Srt
@@ -1697,6 +1766,11 @@ func (s *GlobalConf) GetSrt() OptBool {
 // GetSrtAddress returns the value of SrtAddress.
 func (s *GlobalConf) GetSrtAddress() OptString {
 	return s.SrtAddress
+}
+
+// GetSrtMinLatency returns the value of SrtMinLatency.
+func (s *GlobalConf) GetSrtMinLatency() OptString {
+	return s.SrtMinLatency
 }
 
 // GetSrtcpAddress returns the value of SrtcpAddress.
@@ -1722,6 +1796,11 @@ func (s *GlobalConf) GetUdpMaxPayloadSize() OptInt64 {
 // GetUdpReadBufferSize returns the value of UdpReadBufferSize.
 func (s *GlobalConf) GetUdpReadBufferSize() OptUint64 {
 	return s.UdpReadBufferSize
+}
+
+// GetUdpWriteBufferSize returns the value of UdpWriteBufferSize.
+func (s *GlobalConf) GetUdpWriteBufferSize() OptUint64 {
+	return s.UdpWriteBufferSize
 }
 
 // GetWebrtc returns the value of Webrtc.
@@ -1865,7 +1944,7 @@ func (s *GlobalConf) SetApiAllowOrigin(val OptNilString) {
 }
 
 // SetApiAllowOrigins sets the value of ApiAllowOrigins.
-func (s *GlobalConf) SetApiAllowOrigins(val []string) {
+func (s *GlobalConf) SetApiAllowOrigins(val OptNilStringArray) {
 	s.ApiAllowOrigins = val
 }
 
@@ -2095,7 +2174,7 @@ func (s *GlobalConf) SetMetricsAllowOrigin(val OptNilString) {
 }
 
 // SetMetricsAllowOrigins sets the value of MetricsAllowOrigins.
-func (s *GlobalConf) SetMetricsAllowOrigins(val []string) {
+func (s *GlobalConf) SetMetricsAllowOrigins(val OptNilStringArray) {
 	s.MetricsAllowOrigins = val
 }
 
@@ -2250,7 +2329,7 @@ func (s *GlobalConf) SetPprofAllowOrigin(val OptNilString) {
 }
 
 // SetPprofAllowOrigins sets the value of PprofAllowOrigins.
-func (s *GlobalConf) SetPprofAllowOrigins(val []string) {
+func (s *GlobalConf) SetPprofAllowOrigins(val OptNilStringArray) {
 	s.PprofAllowOrigins = val
 }
 
@@ -2439,6 +2518,16 @@ func (s *GlobalConf) SetRunOnDisconnect(val OptString) {
 	s.RunOnDisconnect = val
 }
 
+// SetServerCert sets the value of ServerCert.
+func (s *GlobalConf) SetServerCert(val OptNilString) {
+	s.ServerCert = val
+}
+
+// SetServerKey sets the value of ServerKey.
+func (s *GlobalConf) SetServerKey(val OptNilString) {
+	s.ServerKey = val
+}
+
 // SetSrt sets the value of Srt.
 func (s *GlobalConf) SetSrt(val OptBool) {
 	s.Srt = val
@@ -2447,6 +2536,11 @@ func (s *GlobalConf) SetSrt(val OptBool) {
 // SetSrtAddress sets the value of SrtAddress.
 func (s *GlobalConf) SetSrtAddress(val OptString) {
 	s.SrtAddress = val
+}
+
+// SetSrtMinLatency sets the value of SrtMinLatency.
+func (s *GlobalConf) SetSrtMinLatency(val OptString) {
+	s.SrtMinLatency = val
 }
 
 // SetSrtcpAddress sets the value of SrtcpAddress.
@@ -2472,6 +2566,11 @@ func (s *GlobalConf) SetUdpMaxPayloadSize(val OptInt64) {
 // SetUdpReadBufferSize sets the value of UdpReadBufferSize.
 func (s *GlobalConf) SetUdpReadBufferSize(val OptUint64) {
 	s.UdpReadBufferSize = val
+}
+
+// SetUdpWriteBufferSize sets the value of UdpWriteBufferSize.
+func (s *GlobalConf) SetUdpWriteBufferSize(val OptUint64) {
+	s.UdpWriteBufferSize = val
 }
 
 // SetWebrtc sets the value of Webrtc.
@@ -2813,20 +2912,26 @@ func (*HLSMuxerList) hlsMuxersListRes() {}
 
 // Ref: #/components/schemas/HLSSession
 type HLSSession struct {
-	Created       OptString `json:"created"`
-	ID            OptUUID   `json:"id"`
-	IsCDN         OptBool   `json:"isCDN"`
-	OutboundBytes OptUint64 `json:"outboundBytes"`
-	Path          OptString `json:"path"`
-	Query         OptString `json:"query"`
-	RemoteAddr    OptString `json:"remoteAddr"`
-	User          OptString `json:"user"`
-	UserAgent     OptString `json:"userAgent"`
+	Created       OptString    `json:"created"`
+	ExpiresAt     OptNilString `json:"expiresAt"`
+	ID            OptUUID      `json:"id"`
+	IsCDN         OptBool      `json:"isCDN"`
+	OutboundBytes OptUint64    `json:"outboundBytes"`
+	Path          OptString    `json:"path"`
+	Query         OptString    `json:"query"`
+	RemoteAddr    OptString    `json:"remoteAddr"`
+	User          OptString    `json:"user"`
+	UserAgent     OptString    `json:"userAgent"`
 }
 
 // GetCreated returns the value of Created.
 func (s *HLSSession) GetCreated() OptString {
 	return s.Created
+}
+
+// GetExpiresAt returns the value of ExpiresAt.
+func (s *HLSSession) GetExpiresAt() OptNilString {
+	return s.ExpiresAt
 }
 
 // GetID returns the value of ID.
@@ -2872,6 +2977,11 @@ func (s *HLSSession) GetUserAgent() OptString {
 // SetCreated sets the value of Created.
 func (s *HLSSession) SetCreated(val OptString) {
 	s.Created = val
+}
+
+// SetExpiresAt sets the value of ExpiresAt.
+func (s *HLSSession) SetExpiresAt(val OptNilString) {
+	s.ExpiresAt = val
 }
 
 // SetID sets the value of ID.
@@ -3084,6 +3194,145 @@ func (s *Info) SetVersion(val OptString) {
 
 func (*Info) infoRes() {}
 
+// Ref: #/components/schemas/InternalUser
+type InternalUser struct {
+	ID          OptUUID                      `json:"id"`
+	Ips         []string                     `json:"ips"`
+	Pass        OptString                    `json:"pass"`
+	Permissions []AuthInternalUserPermission `json:"permissions"`
+	Pos         OptInt64                     `json:"pos"`
+	User        OptString                    `json:"user"`
+}
+
+// GetID returns the value of ID.
+func (s *InternalUser) GetID() OptUUID {
+	return s.ID
+}
+
+// GetIps returns the value of Ips.
+func (s *InternalUser) GetIps() []string {
+	return s.Ips
+}
+
+// GetPass returns the value of Pass.
+func (s *InternalUser) GetPass() OptString {
+	return s.Pass
+}
+
+// GetPermissions returns the value of Permissions.
+func (s *InternalUser) GetPermissions() []AuthInternalUserPermission {
+	return s.Permissions
+}
+
+// GetPos returns the value of Pos.
+func (s *InternalUser) GetPos() OptInt64 {
+	return s.Pos
+}
+
+// GetUser returns the value of User.
+func (s *InternalUser) GetUser() OptString {
+	return s.User
+}
+
+// SetID sets the value of ID.
+func (s *InternalUser) SetID(val OptUUID) {
+	s.ID = val
+}
+
+// SetIps sets the value of Ips.
+func (s *InternalUser) SetIps(val []string) {
+	s.Ips = val
+}
+
+// SetPass sets the value of Pass.
+func (s *InternalUser) SetPass(val OptString) {
+	s.Pass = val
+}
+
+// SetPermissions sets the value of Permissions.
+func (s *InternalUser) SetPermissions(val []AuthInternalUserPermission) {
+	s.Permissions = val
+}
+
+// SetPos sets the value of Pos.
+func (s *InternalUser) SetPos(val OptInt64) {
+	s.Pos = val
+}
+
+// SetUser sets the value of User.
+func (s *InternalUser) SetUser(val OptString) {
+	s.User = val
+}
+
+func (*InternalUser) configInternalUsersGetRes() {}
+
+// Ref: #/components/schemas/InternalUserAddRes
+type InternalUserAddRes struct {
+	ID     OptUUID     `json:"id"`
+	Status OptOKStatus `json:"status"`
+}
+
+// GetID returns the value of ID.
+func (s *InternalUserAddRes) GetID() OptUUID {
+	return s.ID
+}
+
+// GetStatus returns the value of Status.
+func (s *InternalUserAddRes) GetStatus() OptOKStatus {
+	return s.Status
+}
+
+// SetID sets the value of ID.
+func (s *InternalUserAddRes) SetID(val OptUUID) {
+	s.ID = val
+}
+
+// SetStatus sets the value of Status.
+func (s *InternalUserAddRes) SetStatus(val OptOKStatus) {
+	s.Status = val
+}
+
+func (*InternalUserAddRes) configInternalUsersAddRes() {}
+
+// Ref: #/components/schemas/InternalUserList
+type InternalUserList struct {
+	ItemCount OptInt64       `json:"itemCount"`
+	Items     []InternalUser `json:"items"`
+	PageCount OptInt64       `json:"pageCount"`
+}
+
+// GetItemCount returns the value of ItemCount.
+func (s *InternalUserList) GetItemCount() OptInt64 {
+	return s.ItemCount
+}
+
+// GetItems returns the value of Items.
+func (s *InternalUserList) GetItems() []InternalUser {
+	return s.Items
+}
+
+// GetPageCount returns the value of PageCount.
+func (s *InternalUserList) GetPageCount() OptInt64 {
+	return s.PageCount
+}
+
+// SetItemCount sets the value of ItemCount.
+func (s *InternalUserList) SetItemCount(val OptInt64) {
+	s.ItemCount = val
+}
+
+// SetItems sets the value of Items.
+func (s *InternalUserList) SetItems(val []InternalUser) {
+	s.Items = val
+}
+
+// SetPageCount sets the value of PageCount.
+func (s *InternalUserList) SetPageCount(val OptInt64) {
+	s.PageCount = val
+}
+
+func (*InternalUserList) configInternalUsersListRes() {}
+
 // Ref: #/components/schemas/LogDestination
 type LogDestination string
 
@@ -3192,6 +3441,7 @@ func (s *LogLevel) UnmarshalText(data []byte) error {
 // Ref: #/components/schemas/MoQSession
 type MoQSession struct {
 	Created       OptString          `json:"created"`
+	ExpiresAt     OptNilString       `json:"expiresAt"`
 	ID            OptUUID            `json:"id"`
 	InboundBytes  OptUint64          `json:"inboundBytes"`
 	OutboundBytes OptUint64          `json:"outboundBytes"`
@@ -3200,6 +3450,7 @@ type MoQSession struct {
 	RemoteAddr    OptString          `json:"remoteAddr"`
 	State         OptMoQSessionState `json:"state"`
 	Transport     OptString          `json:"transport"`
+	User          OptString          `json:"user"`
 	UserAgent     OptString          `json:"userAgent"`
 	Version       OptMoQVersion      `json:"version"`
 }
@@ -3207,6 +3458,11 @@ type MoQSession struct {
 // GetCreated returns the value of Created.
 func (s *MoQSession) GetCreated() OptString {
 	return s.Created
+}
+
+// GetExpiresAt returns the value of ExpiresAt.
+func (s *MoQSession) GetExpiresAt() OptNilString {
+	return s.ExpiresAt
 }
 
 // GetID returns the value of ID.
@@ -3249,6 +3505,11 @@ func (s *MoQSession) GetTransport() OptString {
 	return s.Transport
 }
 
+// GetUser returns the value of User.
+func (s *MoQSession) GetUser() OptString {
+	return s.User
+}
+
 // GetUserAgent returns the value of UserAgent.
 func (s *MoQSession) GetUserAgent() OptString {
 	return s.UserAgent
@@ -3262,6 +3523,11 @@ func (s *MoQSession) GetVersion() OptMoQVersion {
 // SetCreated sets the value of Created.
 func (s *MoQSession) SetCreated(val OptString) {
 	s.Created = val
+}
+
+// SetExpiresAt sets the value of ExpiresAt.
+func (s *MoQSession) SetExpiresAt(val OptNilString) {
+	s.ExpiresAt = val
 }
 
 // SetID sets the value of ID.
@@ -3302,6 +3568,11 @@ func (s *MoQSession) SetState(val OptMoQSessionState) {
 // SetTransport sets the value of Transport.
 func (s *MoQSession) SetTransport(val OptString) {
 	s.Transport = val
+}
+
+// SetUser sets the value of User.
+func (s *MoQSession) SetUser(val OptString) {
+	s.User = val
 }
 
 // SetUserAgent sets the value of UserAgent.
@@ -3412,6 +3683,9 @@ const (
 	MoQVersionMoqt17 MoQVersion = "moqt-17"
 	MoQVersionMoqt18 MoQVersion = "moqt-18"
 	MoQVersionMoqt19 MoQVersion = "moqt-19"
+	MoQVersionMoqt20 MoQVersion = "moqt-20"
+	MoQVersionMoqt21 MoQVersion = "moqt-21"
+	MoQVersionMoqt22 MoQVersion = "moqt-22"
 )
 
 // AllValues returns all MoQVersion values.
@@ -3421,6 +3695,9 @@ func (MoQVersion) AllValues() []MoQVersion {
 		MoQVersionMoqt17,
 		MoQVersionMoqt18,
 		MoQVersionMoqt19,
+		MoQVersionMoqt20,
+		MoQVersionMoqt21,
+		MoQVersionMoqt22,
 	}
 }
 
@@ -3434,6 +3711,12 @@ func (s MoQVersion) MarshalText() ([]byte, error) {
 	case MoQVersionMoqt18:
 		return []byte(s), nil
 	case MoQVersionMoqt19:
+		return []byte(s), nil
+	case MoQVersionMoqt20:
+		return []byte(s), nil
+	case MoQVersionMoqt21:
+		return []byte(s), nil
+	case MoQVersionMoqt22:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -3454,6 +3737,15 @@ func (s *MoQVersion) UnmarshalText(data []byte) error {
 		return nil
 	case MoQVersionMoqt19:
 		*s = MoQVersionMoqt19
+		return nil
+	case MoQVersionMoqt20:
+		*s = MoQVersionMoqt20
+		return nil
+	case MoQVersionMoqt21:
+		*s = MoQVersionMoqt21
+		return nil
+	case MoQVersionMoqt22:
+		*s = MoQVersionMoqt22
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -3507,22 +3799,27 @@ func (s *OK) SetStatus(val OptOKStatus) {
 	s.Status = val
 }
 
-func (*OK) authJwksRefreshRes()          {}
-func (*OK) configGlobalSetRes()          {}
-func (*OK) configPathDefaultsPatchRes()  {}
-func (*OK) configPathsAddRes()           {}
-func (*OK) configPathsDeleteRes()        {}
-func (*OK) configPathsPatchRes()         {}
-func (*OK) configPathsReplaceRes()       {}
-func (*OK) hlssessionsKickRes()          {}
-func (*OK) moqSessionsKickRes()          {}
-func (*OK) recordingsSegmentsDeleteRes() {}
-func (*OK) rtmpConnsKickRes()            {}
-func (*OK) rtmpsConnsKickRes()           {}
-func (*OK) rtspSessionsKickRes()         {}
-func (*OK) rtspsSessionsKickRes()        {}
-func (*OK) srtConnsKickRes()             {}
-func (*OK) webrtcSessionsKickRes()       {}
+func (*OK) authJwksRefreshRes()            {}
+func (*OK) configGlobalSetRes()            {}
+func (*OK) configInternalUsersDeleteRes()  {}
+func (*OK) configInternalUsersPatchRes()   {}
+func (*OK) configInternalUsersReplaceRes() {}
+func (*OK) configPathDefaultsPatchRes()    {}
+func (*OK) configPathsAddRes()             {}
+func (*OK) configPathsDeleteRes()          {}
+func (*OK) configPathsPatchRes()           {}
+func (*OK) configPathsReplaceRes()         {}
+func (*OK) hlssessionsKickRes()            {}
+func (*OK) moqSessionsKickRes()            {}
+func (*OK) recordingsSegmentsDeleteRes()   {}
+func (*OK) rtmpConnsKickRes()              {}
+func (*OK) rtmpsConnsKickRes()             {}
+func (*OK) rtspConnsKickRes()              {}
+func (*OK) rtspSessionsKickRes()           {}
+func (*OK) rtspsConnsKickRes()             {}
+func (*OK) rtspsSessionsKickRes()          {}
+func (*OK) srtConnsKickRes()               {}
+func (*OK) webrtcSessionsKickRes()         {}
 
 // Ref: #/components/schemas/OKStatus
 type OKStatus string
@@ -4295,6 +4592,74 @@ func (o OptMoQVersion) Or(d MoQVersion) MoQVersion {
 	return d
 }
 
+// NewOptNilAuthInternalUserPermissionArray returns new OptNilAuthInternalUserPermissionArray with value set to v.
+func NewOptNilAuthInternalUserPermissionArray(v []AuthInternalUserPermission) OptNilAuthInternalUserPermissionArray {
+	return OptNilAuthInternalUserPermissionArray{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilAuthInternalUserPermissionArray is optional nullable []AuthInternalUserPermission.
+type OptNilAuthInternalUserPermissionArray struct {
+	Value []AuthInternalUserPermission
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilAuthInternalUserPermissionArray was set.
+func (o OptNilAuthInternalUserPermissionArray) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilAuthInternalUserPermissionArray) Reset() {
+	var v []AuthInternalUserPermission
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilAuthInternalUserPermissionArray) SetTo(v []AuthInternalUserPermission) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilAuthInternalUserPermissionArray) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilAuthInternalUserPermissionArray) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v []AuthInternalUserPermission
+	o.Value = v
+}
+
+// IsEmpty returns true if the field was omitted from the payload (not Set and not Null).
+func (o OptNilAuthInternalUserPermissionArray) IsEmpty() bool {
+	return !o.Set && !o.Null
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilAuthInternalUserPermissionArray) Get() (v []AuthInternalUserPermission, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilAuthInternalUserPermissionArray) Or(d []AuthInternalUserPermission) []AuthInternalUserPermission {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptNilBool returns new OptNilBool with value set to v.
 func NewOptNilBool(v bool) OptNilBool {
 	return OptNilBool{
@@ -4425,6 +4790,74 @@ func (o OptNilEncryption) Get() (v Encryption, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptNilEncryption) Or(d Encryption) Encryption {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilFloat64 returns new OptNilFloat64 with value set to v.
+func NewOptNilFloat64(v float64) OptNilFloat64 {
+	return OptNilFloat64{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilFloat64 is optional nullable float64.
+type OptNilFloat64 struct {
+	Value float64
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilFloat64 was set.
+func (o OptNilFloat64) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilFloat64) Reset() {
+	var v float64
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilFloat64) SetTo(v float64) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilFloat64) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilFloat64) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v float64
+	o.Value = v
+}
+
+// IsEmpty returns true if the field was omitted from the payload (not Set and not Null).
+func (o OptNilFloat64) IsEmpty() bool {
+	return !o.Set && !o.Null
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilFloat64) Get() (v float64, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilFloat64) Or(d float64) float64 {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -6051,28 +6484,80 @@ func (o OptWebRTCSessionState) Or(d WebRTCSessionState) WebRTCSessionState {
 	return d
 }
 
+// Ref: #/components/schemas/OptionalAuthInternalUser
+type OptionalAuthInternalUser struct {
+	Ips         OptNilStringArray                     `json:"ips"`
+	Pass        OptNilString                          `json:"pass"`
+	Permissions OptNilAuthInternalUserPermissionArray `json:"permissions"`
+	User        OptNilString                          `json:"user"`
+}
+
+// GetIps returns the value of Ips.
+func (s *OptionalAuthInternalUser) GetIps() OptNilStringArray {
+	return s.Ips
+}
+
+// GetPass returns the value of Pass.
+func (s *OptionalAuthInternalUser) GetPass() OptNilString {
+	return s.Pass
+}
+
+// GetPermissions returns the value of Permissions.
+func (s *OptionalAuthInternalUser) GetPermissions() OptNilAuthInternalUserPermissionArray {
+	return s.Permissions
+}
+
+// GetUser returns the value of User.
+func (s *OptionalAuthInternalUser) GetUser() OptNilString {
+	return s.User
+}
+
+// SetIps sets the value of Ips.
+func (s *OptionalAuthInternalUser) SetIps(val OptNilStringArray) {
+	s.Ips = val
+}
+
+// SetPass sets the value of Pass.
+func (s *OptionalAuthInternalUser) SetPass(val OptNilString) {
+	s.Pass = val
+}
+
+// SetPermissions sets the value of Permissions.
+func (s *OptionalAuthInternalUser) SetPermissions(val OptNilAuthInternalUserPermissionArray) {
+	s.Permissions = val
+}
+
+// SetUser sets the value of User.
+func (s *OptionalAuthInternalUser) SetUser(val OptNilString) {
+	s.User = val
+}
+
 // Ref: #/components/schemas/Path
 type Path struct {
 	Available     OptBool      `json:"available"`
 	AvailableTime OptNilString `json:"availableTime"`
-	// Deprecated.
-	//
 	// Deprecated: schema marks this property as deprecated.
 	BytesReceived OptUint64 `json:"bytesReceived"`
 	// Deprecated: schema marks this property as deprecated.
 	BytesSent            OptUint64    `json:"bytesSent"`
 	ConfName             OptString    `json:"confName"`
+	ForwardDestCount     OptUint64    `json:"forwardDestCount"`
 	InboundBytes         OptUint64    `json:"inboundBytes"`
 	InboundFramesInError OptUint64    `json:"inboundFramesInError"`
 	Name                 OptString    `json:"name"`
 	Online               OptBool      `json:"online"`
 	OnlineTime           OptNilString `json:"onlineTime"`
 	OutboundBytes        OptUint64    `json:"outboundBytes"`
-	Readers              []PathReader `json:"readers"`
+	ReaderCount          OptUint64    `json:"readerCount"`
+	// Deprecated: schema marks this property as deprecated.
+	Readers []PathReader `json:"readers"`
+	// Deprecated.
+	//
 	// Deprecated: schema marks this property as deprecated.
 	Ready OptBool `json:"ready"`
 	// Deprecated: schema marks this property as deprecated.
 	ReadyTime OptNilString     `json:"readyTime"`
+	Recording OptBool          `json:"recording"`
 	Source    OptNilPathSource `json:"source"`
 	// Deprecated: schema marks this property as deprecated.
 	Tracks  []PathTrackCodec `json:"tracks"`
@@ -6102,6 +6587,11 @@ func (s *Path) GetBytesSent() OptUint64 {
 // GetConfName returns the value of ConfName.
 func (s *Path) GetConfName() OptString {
 	return s.ConfName
+}
+
+// GetForwardDestCount returns the value of ForwardDestCount.
+func (s *Path) GetForwardDestCount() OptUint64 {
+	return s.ForwardDestCount
 }
 
 // GetInboundBytes returns the value of InboundBytes.
@@ -6134,6 +6624,11 @@ func (s *Path) GetOutboundBytes() OptUint64 {
 	return s.OutboundBytes
 }
 
+// GetReaderCount returns the value of ReaderCount.
+func (s *Path) GetReaderCount() OptUint64 {
+	return s.ReaderCount
+}
+
 // GetReaders returns the value of Readers.
 func (s *Path) GetReaders() []PathReader {
 	return s.Readers
@@ -6147,6 +6642,11 @@ func (s *Path) GetReady() OptBool {
 // GetReadyTime returns the value of ReadyTime.
 func (s *Path) GetReadyTime() OptNilString {
 	return s.ReadyTime
+}
+
+// GetRecording returns the value of Recording.
+func (s *Path) GetRecording() OptBool {
+	return s.Recording
 }
 
 // GetSource returns the value of Source.
@@ -6189,6 +6689,11 @@ func (s *Path) SetConfName(val OptString) {
 	s.ConfName = val
 }
 
+// SetForwardDestCount sets the value of ForwardDestCount.
+func (s *Path) SetForwardDestCount(val OptUint64) {
+	s.ForwardDestCount = val
+}
+
 // SetInboundBytes sets the value of InboundBytes.
 func (s *Path) SetInboundBytes(val OptUint64) {
 	s.InboundBytes = val
@@ -6219,6 +6724,11 @@ func (s *Path) SetOutboundBytes(val OptUint64) {
 	s.OutboundBytes = val
 }
 
+// SetReaderCount sets the value of ReaderCount.
+func (s *Path) SetReaderCount(val OptUint64) {
+	s.ReaderCount = val
+}
+
 // SetReaders sets the value of Readers.
 func (s *Path) SetReaders(val []PathReader) {
 	s.Readers = val
@@ -6232,6 +6742,11 @@ func (s *Path) SetReady(val OptBool) {
 // SetReadyTime sets the value of ReadyTime.
 func (s *Path) SetReadyTime(val OptNilString) {
 	s.ReadyTime = val
+}
+
+// SetRecording sets the value of Recording.
+func (s *Path) SetRecording(val OptBool) {
+	s.Recording = val
 }
 
 // SetSource sets the value of Source.
@@ -7727,6 +8242,47 @@ func (s *PathReader) SetType(val OptPathReaderType) {
 	s.Type = val
 }
 
+func (*PathReader) pathsReadersGetRes() {}
+
+// Ref: #/components/schemas/PathReaderList
+type PathReaderList struct {
+	ItemCount OptInt64     `json:"itemCount"`
+	Items     []PathReader `json:"items"`
+	PageCount OptInt64     `json:"pageCount"`
+}
+
+// GetItemCount returns the value of ItemCount.
+func (s *PathReaderList) GetItemCount() OptInt64 {
+	return s.ItemCount
+}
+
+// GetItems returns the value of Items.
+func (s *PathReaderList) GetItems() []PathReader {
+	return s.Items
+}
+
+// GetPageCount returns the value of PageCount.
+func (s *PathReaderList) GetPageCount() OptInt64 {
+	return s.PageCount
+}
+
+// SetItemCount sets the value of ItemCount.
+func (s *PathReaderList) SetItemCount(val OptInt64) {
+	s.ItemCount = val
+}
+
+// SetItems sets the value of Items.
+func (s *PathReaderList) SetItems(val []PathReader) {
+	s.Items = val
+}
+
+// SetPageCount sets the value of PageCount.
+func (s *PathReaderList) SetPageCount(val OptInt64) {
+	s.PageCount = val
+}
+
+func (*PathReaderList) pathsReadersListRes() {}
+
 // Ref: #/components/schemas/PathReaderType
 type PathReaderType string
 
@@ -8266,6 +8822,30 @@ type PathsListInternalServerError Error
 
 func (*PathsListInternalServerError) pathsListRes() {}
 
+type PathsReadersGetBadRequest Error
+
+func (*PathsReadersGetBadRequest) pathsReadersGetRes() {}
+
+type PathsReadersGetInternalServerError Error
+
+func (*PathsReadersGetInternalServerError) pathsReadersGetRes() {}
+
+type PathsReadersGetNotFound Error
+
+func (*PathsReadersGetNotFound) pathsReadersGetRes() {}
+
+type PathsReadersListBadRequest Error
+
+func (*PathsReadersListBadRequest) pathsReadersListRes() {}
+
+type PathsReadersListInternalServerError Error
+
+func (*PathsReadersListInternalServerError) pathsReadersListRes() {}
+
+type PathsReadersListNotFound Error
+
+func (*PathsReadersListNotFound) pathsReadersListRes() {}
+
 type PathsStaticSourcesGetBadRequest Error
 
 func (*PathsStaticSourcesGetBadRequest) pathsStaticSourcesGetRes() {}
@@ -8287,6 +8867,7 @@ type RTMPConn struct {
 	// Deprecated: schema marks this property as deprecated.
 	BytesSent               OptUint64        `json:"bytesSent"`
 	Created                 OptString        `json:"created"`
+	ExpiresAt               OptNilString     `json:"expiresAt"`
 	ID                      OptUUID          `json:"id"`
 	InboundBytes            OptUint64        `json:"inboundBytes"`
 	OutboundBytes           OptUint64        `json:"outboundBytes"`
@@ -8312,6 +8893,11 @@ func (s *RTMPConn) GetBytesSent() OptUint64 {
 // GetCreated returns the value of Created.
 func (s *RTMPConn) GetCreated() OptString {
 	return s.Created
+}
+
+// GetExpiresAt returns the value of ExpiresAt.
+func (s *RTMPConn) GetExpiresAt() OptNilString {
+	return s.ExpiresAt
 }
 
 // GetID returns the value of ID.
@@ -8377,6 +8963,11 @@ func (s *RTMPConn) SetBytesSent(val OptUint64) {
 // SetCreated sets the value of Created.
 func (s *RTMPConn) SetCreated(val OptString) {
 	s.Created = val
+}
+
+// SetExpiresAt sets the value of ExpiresAt.
+func (s *RTMPConn) SetExpiresAt(val OptNilString) {
+	s.ExpiresAt = val
 }
 
 // SetID sets the value of ID.
@@ -8769,14 +9360,13 @@ func (s *RTSPRangeType) UnmarshalText(data []byte) error {
 
 // Ref: #/components/schemas/RTSPSession
 type RTSPSession struct {
-	// Deprecated.
-	//
 	// Deprecated: schema marks this property as deprecated.
 	BytesReceived OptUint64 `json:"bytesReceived"`
 	// Deprecated: schema marks this property as deprecated.
 	BytesSent                      OptUint64    `json:"bytesSent"`
 	Conns                          []uuid.UUID  `json:"conns"`
 	Created                        OptString    `json:"created"`
+	ExpiresAt                      OptNilString `json:"expiresAt"`
 	ID                             OptUUID      `json:"id"`
 	InboundBytes                   OptUint64    `json:"inboundBytes"`
 	InboundRTCPPackets             OptUint64    `json:"inboundRTCPPackets"`
@@ -8791,9 +9381,10 @@ type RTSPSession struct {
 	OutboundRTPPacketsDiscarded    OptUint64    `json:"outboundRTPPacketsDiscarded"`
 	OutboundRTPPacketsReportedLost OptUint64    `json:"outboundRTPPacketsReportedLost"`
 	Path                           OptString    `json:"path"`
-	Profile                        OptNilString `json:"profile"`
-	Query                          OptString    `json:"query"`
-	RemoteAddr                     OptString    `json:"remoteAddr"`
+	// Deprecated: schema marks this property as deprecated.
+	Profile    OptNilString `json:"profile"`
+	Query      OptString    `json:"query"`
+	RemoteAddr OptString    `json:"remoteAddr"`
 	// Deprecated: schema marks this property as deprecated.
 	RtcpPacketsInError OptUint64 `json:"rtcpPacketsInError"`
 	// Deprecated: schema marks this property as deprecated.
@@ -8811,9 +9402,14 @@ type RTSPSession struct {
 	// Deprecated: schema marks this property as deprecated.
 	RtpPacketsSent OptUint64           `json:"rtpPacketsSent"`
 	State          OptRTSPSessionState `json:"state"`
-	Transport      OptNilString        `json:"transport"`
-	User           OptString           `json:"user"`
-	UserAgent      OptString           `json:"userAgent"`
+	// Deprecated.
+	//
+	// Deprecated: schema marks this property as deprecated.
+	Transport         OptNilString `json:"transport"`
+	TransportProfile  OptNilString `json:"transportProfile"`
+	TransportProtocol OptNilString `json:"transportProtocol"`
+	User              OptString    `json:"user"`
+	UserAgent         OptString    `json:"userAgent"`
 }
 
 // GetBytesReceived returns the value of BytesReceived.
@@ -8834,6 +9430,11 @@ func (s *RTSPSession) GetConns() []uuid.UUID {
 // GetCreated returns the value of Created.
 func (s *RTSPSession) GetCreated() OptString {
 	return s.Created
+}
+
+// GetExpiresAt returns the value of ExpiresAt.
+func (s *RTSPSession) GetExpiresAt() OptNilString {
+	return s.ExpiresAt
 }
 
 // GetID returns the value of ID.
@@ -8971,6 +9572,16 @@ func (s *RTSPSession) GetTransport() OptNilString {
 	return s.Transport
 }
 
+// GetTransportProfile returns the value of TransportProfile.
+func (s *RTSPSession) GetTransportProfile() OptNilString {
+	return s.TransportProfile
+}
+
+// GetTransportProtocol returns the value of TransportProtocol.
+func (s *RTSPSession) GetTransportProtocol() OptNilString {
+	return s.TransportProtocol
+}
+
 // GetUser returns the value of User.
 func (s *RTSPSession) GetUser() OptString {
 	return s.User
@@ -8999,6 +9610,11 @@ func (s *RTSPSession) SetConns(val []uuid.UUID) {
 // SetCreated sets the value of Created.
 func (s *RTSPSession) SetCreated(val OptString) {
 	s.Created = val
+}
+
+// SetExpiresAt sets the value of ExpiresAt.
+func (s *RTSPSession) SetExpiresAt(val OptNilString) {
+	s.ExpiresAt = val
 }
 
 // SetID sets the value of ID.
@@ -9134,6 +9750,16 @@ func (s *RTSPSession) SetState(val OptRTSPSessionState) {
 // SetTransport sets the value of Transport.
 func (s *RTSPSession) SetTransport(val OptNilString) {
 	s.Transport = val
+}
+
+// SetTransportProfile sets the value of TransportProfile.
+func (s *RTSPSession) SetTransportProfile(val OptNilString) {
+	s.TransportProfile = val
+}
+
+// SetTransportProtocol sets the value of TransportProtocol.
+func (s *RTSPSession) SetTransportProtocol(val OptNilString) {
+	s.TransportProtocol = val
 }
 
 // SetUser sets the value of User.
@@ -9406,12 +10032,24 @@ func (*RecordingList) recordingsListRes() {}
 
 // Ref: #/components/schemas/RecordingSegment
 type RecordingSegment struct {
-	Start OptString `json:"start"`
+	// Duration in seconds. Null when unavailable or when the format is MPEG-TS.
+	Duration OptNilFloat64 `json:"duration"`
+	Start    OptString     `json:"start"`
+}
+
+// GetDuration returns the value of Duration.
+func (s *RecordingSegment) GetDuration() OptNilFloat64 {
+	return s.Duration
 }
 
 // GetStart returns the value of Start.
 func (s *RecordingSegment) GetStart() OptString {
 	return s.Start
+}
+
+// SetDuration sets the value of Duration.
+func (s *RecordingSegment) SetDuration(val OptNilFloat64) {
+	s.Duration = val
 }
 
 // SetStart sets the value of Start.
@@ -9527,6 +10165,18 @@ type RtspConnsGetNotFound Error
 
 func (*RtspConnsGetNotFound) rtspConnsGetRes() {}
 
+type RtspConnsKickBadRequest Error
+
+func (*RtspConnsKickBadRequest) rtspConnsKickRes() {}
+
+type RtspConnsKickInternalServerError Error
+
+func (*RtspConnsKickInternalServerError) rtspConnsKickRes() {}
+
+type RtspConnsKickNotFound Error
+
+func (*RtspConnsKickNotFound) rtspConnsKickRes() {}
+
 type RtspConnsListBadRequest Error
 
 func (*RtspConnsListBadRequest) rtspConnsListRes() {}
@@ -9578,6 +10228,18 @@ func (*RtspsConnsGetInternalServerError) rtspsConnsGetRes() {}
 type RtspsConnsGetNotFound Error
 
 func (*RtspsConnsGetNotFound) rtspsConnsGetRes() {}
+
+type RtspsConnsKickBadRequest Error
+
+func (*RtspsConnsKickBadRequest) rtspsConnsKickRes() {}
+
+type RtspsConnsKickInternalServerError Error
+
+func (*RtspsConnsKickInternalServerError) rtspsConnsKickRes() {}
+
+type RtspsConnsKickNotFound Error
+
+func (*RtspsConnsKickNotFound) rtspsConnsKickRes() {}
 
 type RtspsConnsListBadRequest Error
 
@@ -9664,9 +10326,10 @@ type SRTConn struct {
 	BytesSent OptUint64 `json:"bytesSent"`
 	// Same as packetsSentUnique, but expressed in bytes, including payload and all the headers (IP, TCP,
 	// SRT).
-	BytesSentUnique OptUint64 `json:"bytesSentUnique"`
-	Created         OptString `json:"created"`
-	ID              OptUUID   `json:"id"`
+	BytesSentUnique OptUint64    `json:"bytesSentUnique"`
+	Created         OptString    `json:"created"`
+	ExpiresAt       OptNilString `json:"expiresAt"`
+	ID              OptUUID      `json:"id"`
 	// Estimated capacity of the network link, in Mbps.
 	MbpsLinkCapacity OptFloat64 `json:"mbpsLinkCapacity"`
 	// Transmission bandwidth limit, in Mbps.
@@ -9841,6 +10504,11 @@ func (s *SRTConn) GetBytesSentUnique() OptUint64 {
 // GetCreated returns the value of Created.
 func (s *SRTConn) GetCreated() OptString {
 	return s.Created
+}
+
+// GetExpiresAt returns the value of ExpiresAt.
+func (s *SRTConn) GetExpiresAt() OptNilString {
+	return s.ExpiresAt
 }
 
 // GetID returns the value of ID.
@@ -10146,6 +10814,11 @@ func (s *SRTConn) SetBytesSentUnique(val OptUint64) {
 // SetCreated sets the value of Created.
 func (s *SRTConn) SetCreated(val OptString) {
 	s.Created = val
+}
+
+// SetExpiresAt sets the value of ExpiresAt.
+func (s *SRTConn) SetExpiresAt(val OptNilString) {
+	s.ExpiresAt = val
 }
 
 // SetID sets the value of ID.
@@ -10602,6 +11275,93 @@ func (s *StaticSourceState) UnmarshalText(data []byte) error {
 
 type StaticSourceTypeSpecific json2.RawMessage
 
+// UnauthorizedHeaders wraps Error with response headers.
+type UnauthorizedHeaders struct {
+	WWWAuthenticate OptString
+	Response        Error
+}
+
+// GetWWWAuthenticate returns the value of WWWAuthenticate.
+func (s *UnauthorizedHeaders) GetWWWAuthenticate() OptString {
+	return s.WWWAuthenticate
+}
+
+// GetResponse returns the value of Response.
+func (s *UnauthorizedHeaders) GetResponse() Error {
+	return s.Response
+}
+
+// SetWWWAuthenticate sets the value of WWWAuthenticate.
+func (s *UnauthorizedHeaders) SetWWWAuthenticate(val OptString) {
+	s.WWWAuthenticate = val
+}
+
+// SetResponse sets the value of Response.
+func (s *UnauthorizedHeaders) SetResponse(val Error) {
+	s.Response = val
+}
+
+func (*UnauthorizedHeaders) authJwksRefreshRes()            {}
+func (*UnauthorizedHeaders) configGlobalGetRes()            {}
+func (*UnauthorizedHeaders) configGlobalSetRes()            {}
+func (*UnauthorizedHeaders) configInternalUsersAddRes()     {}
+func (*UnauthorizedHeaders) configInternalUsersDeleteRes()  {}
+func (*UnauthorizedHeaders) configInternalUsersGetRes()     {}
+func (*UnauthorizedHeaders) configInternalUsersListRes()    {}
+func (*UnauthorizedHeaders) configInternalUsersPatchRes()   {}
+func (*UnauthorizedHeaders) configInternalUsersReplaceRes() {}
+func (*UnauthorizedHeaders) configPathDefaultsGetRes()      {}
+func (*UnauthorizedHeaders) configPathDefaultsPatchRes()    {}
+func (*UnauthorizedHeaders) configPathsAddRes()             {}
+func (*UnauthorizedHeaders) configPathsDeleteRes()          {}
+func (*UnauthorizedHeaders) configPathsGetRes()             {}
+func (*UnauthorizedHeaders) configPathsListRes()            {}
+func (*UnauthorizedHeaders) configPathsPatchRes()           {}
+func (*UnauthorizedHeaders) configPathsReplaceRes()         {}
+func (*UnauthorizedHeaders) hlsMuxersGetRes()               {}
+func (*UnauthorizedHeaders) hlsMuxersListRes()              {}
+func (*UnauthorizedHeaders) hlssessionsGetRes()             {}
+func (*UnauthorizedHeaders) hlssessionsKickRes()            {}
+func (*UnauthorizedHeaders) hlssessionsListRes()            {}
+func (*UnauthorizedHeaders) infoRes()                       {}
+func (*UnauthorizedHeaders) moqSessionsGetRes()             {}
+func (*UnauthorizedHeaders) moqSessionsKickRes()            {}
+func (*UnauthorizedHeaders) moqSessionsListRes()            {}
+func (*UnauthorizedHeaders) pathsForwardDestsGetRes()       {}
+func (*UnauthorizedHeaders) pathsForwardDestsListRes()      {}
+func (*UnauthorizedHeaders) pathsGetRes()                   {}
+func (*UnauthorizedHeaders) pathsListRes()                  {}
+func (*UnauthorizedHeaders) pathsReadersGetRes()            {}
+func (*UnauthorizedHeaders) pathsReadersListRes()           {}
+func (*UnauthorizedHeaders) pathsStaticSourcesGetRes()      {}
+func (*UnauthorizedHeaders) recordingsGetRes()              {}
+func (*UnauthorizedHeaders) recordingsListRes()             {}
+func (*UnauthorizedHeaders) recordingsSegmentsDeleteRes()   {}
+func (*UnauthorizedHeaders) rtmpConnectionsGetRes()         {}
+func (*UnauthorizedHeaders) rtmpConnsKickRes()              {}
+func (*UnauthorizedHeaders) rtmpConnsListRes()              {}
+func (*UnauthorizedHeaders) rtmpsConnectionsGetRes()        {}
+func (*UnauthorizedHeaders) rtmpsConnsKickRes()             {}
+func (*UnauthorizedHeaders) rtmpsConnsListRes()             {}
+func (*UnauthorizedHeaders) rtspConnsGetRes()               {}
+func (*UnauthorizedHeaders) rtspConnsKickRes()              {}
+func (*UnauthorizedHeaders) rtspConnsListRes()              {}
+func (*UnauthorizedHeaders) rtspSessionsGetRes()            {}
+func (*UnauthorizedHeaders) rtspSessionsKickRes()           {}
+func (*UnauthorizedHeaders) rtspSessionsListRes()           {}
+func (*UnauthorizedHeaders) rtspsConnsGetRes()              {}
+func (*UnauthorizedHeaders) rtspsConnsKickRes()             {}
+func (*UnauthorizedHeaders) rtspsConnsListRes()             {}
+func (*UnauthorizedHeaders) rtspsSessionsGetRes()           {}
+func (*UnauthorizedHeaders) rtspsSessionsKickRes()          {}
+func (*UnauthorizedHeaders) rtspsSessionsListRes()          {}
+func (*UnauthorizedHeaders) srtConnsGetRes()                {}
+func (*UnauthorizedHeaders) srtConnsKickRes()               {}
+func (*UnauthorizedHeaders) srtConnsListRes()               {}
+func (*UnauthorizedHeaders) webrtcSessionsGetRes()          {}
+func (*UnauthorizedHeaders) webrtcSessionsKickRes()         {}
+func (*UnauthorizedHeaders) webrtcSessionsListRes()         {}
+
 // Ref: #/components/schemas/WebRTCICEServer
 type WebRTCICEServer struct {
 	ClientOnly OptBool   `json:"clientOnly"`
@@ -10657,24 +11417,25 @@ type WebRTCSession struct {
 	// Deprecated: schema marks this property as deprecated.
 	BytesReceived OptUint64 `json:"bytesReceived"`
 	// Deprecated: schema marks this property as deprecated.
-	BytesSent                 OptUint64  `json:"bytesSent"`
-	Created                   OptString  `json:"created"`
-	ID                        OptUUID    `json:"id"`
-	InboundBytes              OptUint64  `json:"inboundBytes"`
-	InboundRTCPPackets        OptUint64  `json:"inboundRTCPPackets"`
-	InboundRTPPackets         OptUint64  `json:"inboundRTPPackets"`
-	InboundRTPPacketsJitter   OptFloat64 `json:"inboundRTPPacketsJitter"`
-	InboundRTPPacketsLost     OptUint64  `json:"inboundRTPPacketsLost"`
-	LocalCandidate            OptString  `json:"localCandidate"`
-	OutboundBytes             OptUint64  `json:"outboundBytes"`
-	OutboundFramesDiscarded   OptUint64  `json:"outboundFramesDiscarded"`
-	OutboundRTCPPackets       OptUint64  `json:"outboundRTCPPackets"`
-	OutboundRTPPackets        OptUint64  `json:"outboundRTPPackets"`
-	Path                      OptString  `json:"path"`
-	PeerConnectionEstablished OptBool    `json:"peerConnectionEstablished"`
-	Query                     OptString  `json:"query"`
-	RemoteAddr                OptString  `json:"remoteAddr"`
-	RemoteCandidate           OptString  `json:"remoteCandidate"`
+	BytesSent                 OptUint64    `json:"bytesSent"`
+	Created                   OptString    `json:"created"`
+	ExpiresAt                 OptNilString `json:"expiresAt"`
+	ID                        OptUUID      `json:"id"`
+	InboundBytes              OptUint64    `json:"inboundBytes"`
+	InboundRTCPPackets        OptUint64    `json:"inboundRTCPPackets"`
+	InboundRTPPackets         OptUint64    `json:"inboundRTPPackets"`
+	InboundRTPPacketsJitter   OptFloat64   `json:"inboundRTPPacketsJitter"`
+	InboundRTPPacketsLost     OptUint64    `json:"inboundRTPPacketsLost"`
+	LocalCandidate            OptString    `json:"localCandidate"`
+	OutboundBytes             OptUint64    `json:"outboundBytes"`
+	OutboundFramesDiscarded   OptUint64    `json:"outboundFramesDiscarded"`
+	OutboundRTCPPackets       OptUint64    `json:"outboundRTCPPackets"`
+	OutboundRTPPackets        OptUint64    `json:"outboundRTPPackets"`
+	Path                      OptString    `json:"path"`
+	PeerConnectionEstablished OptBool      `json:"peerConnectionEstablished"`
+	Query                     OptString    `json:"query"`
+	RemoteAddr                OptString    `json:"remoteAddr"`
+	RemoteCandidate           OptString    `json:"remoteCandidate"`
 	// Deprecated: schema marks this property as deprecated.
 	RtcpPacketsReceived OptUint64 `json:"rtcpPacketsReceived"`
 	// Deprecated: schema marks this property as deprecated.
@@ -10705,6 +11466,11 @@ func (s *WebRTCSession) GetBytesSent() OptUint64 {
 // GetCreated returns the value of Created.
 func (s *WebRTCSession) GetCreated() OptString {
 	return s.Created
+}
+
+// GetExpiresAt returns the value of ExpiresAt.
+func (s *WebRTCSession) GetExpiresAt() OptNilString {
+	return s.ExpiresAt
 }
 
 // GetID returns the value of ID.
@@ -10845,6 +11611,11 @@ func (s *WebRTCSession) SetBytesSent(val OptUint64) {
 // SetCreated sets the value of Created.
 func (s *WebRTCSession) SetCreated(val OptString) {
 	s.Created = val
+}
+
+// SetExpiresAt sets the value of ExpiresAt.
+func (s *WebRTCSession) SetExpiresAt(val OptNilString) {
+	s.ExpiresAt = val
 }
 
 // SetID sets the value of ID.

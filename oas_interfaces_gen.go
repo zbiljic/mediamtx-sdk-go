@@ -13,6 +13,30 @@ type ConfigGlobalSetRes interface {
 	configGlobalSetRes()
 }
 
+type ConfigInternalUsersAddRes interface {
+	configInternalUsersAddRes()
+}
+
+type ConfigInternalUsersDeleteRes interface {
+	configInternalUsersDeleteRes()
+}
+
+type ConfigInternalUsersGetRes interface {
+	configInternalUsersGetRes()
+}
+
+type ConfigInternalUsersListRes interface {
+	configInternalUsersListRes()
+}
+
+type ConfigInternalUsersPatchRes interface {
+	configInternalUsersPatchRes()
+}
+
+type ConfigInternalUsersReplaceRes interface {
+	configInternalUsersReplaceRes()
+}
+
 type ConfigPathDefaultsGetRes interface {
 	configPathDefaultsGetRes()
 }
@@ -97,6 +121,14 @@ type PathsListRes interface {
 	pathsListRes()
 }
 
+type PathsReadersGetRes interface {
+	pathsReadersGetRes()
+}
+
+type PathsReadersListRes interface {
+	pathsReadersListRes()
+}
+
 type PathsStaticSourcesGetRes interface {
 	pathsStaticSourcesGetRes()
 }
@@ -141,6 +173,10 @@ type RtspConnsGetRes interface {
 	rtspConnsGetRes()
 }
 
+type RtspConnsKickRes interface {
+	rtspConnsKickRes()
+}
+
 type RtspConnsListRes interface {
 	rtspConnsListRes()
 }
@@ -159,6 +195,10 @@ type RtspSessionsListRes interface {
 
 type RtspsConnsGetRes interface {
 	rtspsConnsGetRes()
+}
+
+type RtspsConnsKickRes interface {
+	rtspsConnsKickRes()
 }
 
 type RtspsConnsListRes interface {

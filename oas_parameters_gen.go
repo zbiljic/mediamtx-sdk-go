@@ -6,6 +6,36 @@ import (
 	"github.com/google/uuid"
 )
 
+// ConfigInternalUsersDeleteParams is parameters of configInternalUsersDelete operation.
+type ConfigInternalUsersDeleteParams struct {
+	ID uuid.UUID
+}
+
+// ConfigInternalUsersGetParams is parameters of configInternalUsersGet operation.
+type ConfigInternalUsersGetParams struct {
+	ID uuid.UUID
+}
+
+// ConfigInternalUsersListParams is parameters of configInternalUsersList operation.
+type ConfigInternalUsersListParams struct {
+	// Page number.
+	Page OptInt `json:",omitempty,omitzero"`
+	// Items per page.
+	ItemsPerPage OptInt `json:",omitempty,omitzero"`
+	// Case-insensitive text used to filter items by name.
+	Search OptString `json:",omitempty,omitzero"`
+}
+
+// ConfigInternalUsersPatchParams is parameters of configInternalUsersPatch operation.
+type ConfigInternalUsersPatchParams struct {
+	ID uuid.UUID
+}
+
+// ConfigInternalUsersReplaceParams is parameters of configInternalUsersReplace operation.
+type ConfigInternalUsersReplaceParams struct {
+	ID uuid.UUID
+}
+
 // ConfigPathsAddParams is parameters of configPathsAdd operation.
 type ConfigPathsAddParams struct {
 	// The name of the path.
@@ -30,6 +60,8 @@ type ConfigPathsListParams struct {
 	Page OptInt `json:",omitempty,omitzero"`
 	// Items per page.
 	ItemsPerPage OptInt `json:",omitempty,omitzero"`
+	// Case-insensitive text used to filter items by name.
+	Search OptString `json:",omitempty,omitzero"`
 }
 
 // ConfigPathsPatchParams is parameters of configPathsPatch operation.
@@ -128,6 +160,26 @@ type PathsListParams struct {
 	Page OptInt `json:",omitempty,omitzero"`
 	// Items per page.
 	ItemsPerPage OptInt `json:",omitempty,omitzero"`
+	// Case-insensitive text used to filter items by name.
+	Search OptString `json:",omitempty,omitzero"`
+}
+
+// PathsReadersGetParams is parameters of pathsReadersGet operation.
+type PathsReadersGetParams struct {
+	// ID of the reader.
+	ID string
+	// Name of the path.
+	Path string
+}
+
+// PathsReadersListParams is parameters of pathsReadersList operation.
+type PathsReadersListParams struct {
+	// Name of the path.
+	Path string
+	// Page number.
+	Page OptInt `json:",omitempty,omitzero"`
+	// Items per page.
+	ItemsPerPage OptInt `json:",omitempty,omitzero"`
 }
 
 // PathsStaticSourcesGetParams is parameters of pathsStaticSourcesGet operation.
@@ -204,6 +256,12 @@ type RtspConnsGetParams struct {
 	ID string
 }
 
+// RtspConnsKickParams is parameters of rtspConnsKick operation.
+type RtspConnsKickParams struct {
+	// ID of the connection.
+	ID string
+}
+
 // RtspConnsListParams is parameters of rtspConnsList operation.
 type RtspConnsListParams struct {
 	// Page number.
@@ -234,6 +292,12 @@ type RtspSessionsListParams struct {
 
 // RtspsConnsGetParams is parameters of rtspsConnsGet operation.
 type RtspsConnsGetParams struct {
+	// ID of the connection.
+	ID string
+}
+
+// RtspsConnsKickParams is parameters of rtspsConnsKick operation.
+type RtspsConnsKickParams struct {
 	// ID of the connection.
 	ID string
 }

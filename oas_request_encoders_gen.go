@@ -24,6 +24,48 @@ func encodeConfigGlobalSetRequest(
 	return nil
 }
 
+func encodeConfigInternalUsersAddRequest(
+	req *AuthInternalUser,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeConfigInternalUsersPatchRequest(
+	req *OptionalAuthInternalUser,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeConfigInternalUsersReplaceRequest(
+	req *AuthInternalUser,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeConfigPathDefaultsPatchRequest(
 	req *PathConf,
 	r *http.Request,

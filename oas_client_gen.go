@@ -39,6 +39,42 @@ type Invoker interface {
 	//
 	// PATCH /v3/config/global/patch
 	ConfigGlobalSet(ctx context.Context, request *GlobalConf) (ConfigGlobalSetRes, error)
+	// ConfigInternalUsersAdd invokes configInternalUsersAdd operation.
+	//
+	// Appends an internal user and returns its runtime ID.
+	//
+	// POST /v3/config/internal-users/add
+	ConfigInternalUsersAdd(ctx context.Context, request *AuthInternalUser) (ConfigInternalUsersAddRes, error)
+	// ConfigInternalUsersDelete invokes configInternalUsersDelete operation.
+	//
+	// Deletes an internal user.
+	//
+	// DELETE /v3/config/internal-users/delete/{id}
+	ConfigInternalUsersDelete(ctx context.Context, params ConfigInternalUsersDeleteParams) (ConfigInternalUsersDeleteRes, error)
+	// ConfigInternalUsersGet invokes configInternalUsersGet operation.
+	//
+	// Returns an internal user.
+	//
+	// GET /v3/config/internal-users/get/{id}
+	ConfigInternalUsersGet(ctx context.Context, params ConfigInternalUsersGetParams) (ConfigInternalUsersGetRes, error)
+	// ConfigInternalUsersList invokes configInternalUsersList operation.
+	//
+	// Returns all internal users with runtime IDs and one-based positions.
+	//
+	// GET /v3/config/internal-users/list
+	ConfigInternalUsersList(ctx context.Context, params ConfigInternalUsersListParams) (ConfigInternalUsersListRes, error)
+	// ConfigInternalUsersPatch invokes configInternalUsersPatch operation.
+	//
+	// All fields are optional. A redacted password retains the previous password.
+	//
+	// PATCH /v3/config/internal-users/patch/{id}
+	ConfigInternalUsersPatch(ctx context.Context, request *OptionalAuthInternalUser, params ConfigInternalUsersPatchParams) (ConfigInternalUsersPatchRes, error)
+	// ConfigInternalUsersReplace invokes configInternalUsersReplace operation.
+	//
+	// Missing fields reset to their zero values. A redacted password retains the previous password.
+	//
+	// POST /v3/config/internal-users/replace/{id}
+	ConfigInternalUsersReplace(ctx context.Context, request *AuthInternalUser, params ConfigInternalUsersReplaceParams) (ConfigInternalUsersReplaceRes, error)
 	// ConfigPathDefaultsGet invokes configPathDefaultsGet operation.
 	//
 	// Returns the default path configuration.
@@ -165,6 +201,18 @@ type Invoker interface {
 	//
 	// GET /v3/paths/list
 	PathsList(ctx context.Context, params PathsListParams) (PathsListRes, error)
+	// PathsReadersGet invokes pathsReadersGet operation.
+	//
+	// Returns a reader of a path.
+	//
+	// GET /v3/paths/readers/get
+	PathsReadersGet(ctx context.Context, params PathsReadersGetParams) (PathsReadersGetRes, error)
+	// PathsReadersList invokes pathsReadersList operation.
+	//
+	// Returns all readers of a path.
+	//
+	// GET /v3/paths/readers/list
+	PathsReadersList(ctx context.Context, params PathsReadersListParams) (PathsReadersListRes, error)
 	// PathsStaticSourcesGet invokes pathsStaticSourcesGet operation.
 	//
 	// Returns the static source of a path.
@@ -231,6 +279,12 @@ type Invoker interface {
 	//
 	// GET /v3/rtsp/conns/get/{id}
 	RtspConnsGet(ctx context.Context, params RtspConnsGetParams) (RtspConnsGetRes, error)
+	// RtspConnsKick invokes rtspConnsKick operation.
+	//
+	// Kicks out an RTSP connection from the server.
+	//
+	// POST /v3/rtsp/conns/kick/{id}
+	RtspConnsKick(ctx context.Context, params RtspConnsKickParams) (RtspConnsKickRes, error)
 	// RtspConnsList invokes rtspConnsList operation.
 	//
 	// Returns all RTSP connections.
@@ -261,6 +315,12 @@ type Invoker interface {
 	//
 	// GET /v3/rtsps/conns/get/{id}
 	RtspsConnsGet(ctx context.Context, params RtspsConnsGetParams) (RtspsConnsGetRes, error)
+	// RtspsConnsKick invokes rtspsConnsKick operation.
+	//
+	// Kicks out an RTSPS connection from the server.
+	//
+	// POST /v3/rtsps/conns/kick/{id}
+	RtspsConnsKick(ctx context.Context, params RtspsConnsKickParams) (RtspsConnsKickRes, error)
 	// RtspsConnsList invokes rtspsConnsList operation.
 	//
 	// Returns all RTSPS connections.
@@ -496,6 +556,426 @@ func (c *Client) sendConfigGlobalSet(ctx context.Context, request *GlobalConf) (
 	}()
 
 	result, err := decodeConfigGlobalSetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ConfigInternalUsersAdd invokes configInternalUsersAdd operation.
+//
+// Appends an internal user and returns its runtime ID.
+//
+// POST /v3/config/internal-users/add
+func (c *Client) ConfigInternalUsersAdd(ctx context.Context, request *AuthInternalUser) (ConfigInternalUsersAddRes, error) {
+	res, err := c.sendConfigInternalUsersAdd(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendConfigInternalUsersAdd(ctx context.Context, request *AuthInternalUser) (res ConfigInternalUsersAddRes, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if err := request.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/v3/config/internal-users/add"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeConfigInternalUsersAddRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeConfigInternalUsersAddResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ConfigInternalUsersDelete invokes configInternalUsersDelete operation.
+//
+// Deletes an internal user.
+//
+// DELETE /v3/config/internal-users/delete/{id}
+func (c *Client) ConfigInternalUsersDelete(ctx context.Context, params ConfigInternalUsersDeleteParams) (ConfigInternalUsersDeleteRes, error) {
+	res, err := c.sendConfigInternalUsersDelete(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendConfigInternalUsersDelete(ctx context.Context, params ConfigInternalUsersDeleteParams) (res ConfigInternalUsersDeleteRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/v3/config/internal-users/delete/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeConfigInternalUsersDeleteResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ConfigInternalUsersGet invokes configInternalUsersGet operation.
+//
+// Returns an internal user.
+//
+// GET /v3/config/internal-users/get/{id}
+func (c *Client) ConfigInternalUsersGet(ctx context.Context, params ConfigInternalUsersGetParams) (ConfigInternalUsersGetRes, error) {
+	res, err := c.sendConfigInternalUsersGet(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendConfigInternalUsersGet(ctx context.Context, params ConfigInternalUsersGetParams) (res ConfigInternalUsersGetRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/v3/config/internal-users/get/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeConfigInternalUsersGetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ConfigInternalUsersList invokes configInternalUsersList operation.
+//
+// Returns all internal users with runtime IDs and one-based positions.
+//
+// GET /v3/config/internal-users/list
+func (c *Client) ConfigInternalUsersList(ctx context.Context, params ConfigInternalUsersListParams) (ConfigInternalUsersListRes, error) {
+	res, err := c.sendConfigInternalUsersList(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendConfigInternalUsersList(ctx context.Context, params ConfigInternalUsersListParams) (res ConfigInternalUsersListRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/v3/config/internal-users/list"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "page" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "page",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Page.Get(); ok {
+				return e.EncodeValue(conv.IntToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "itemsPerPage" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "itemsPerPage",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.ItemsPerPage.Get(); ok {
+				return e.EncodeValue(conv.IntToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "search" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "search",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Search.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeConfigInternalUsersListResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ConfigInternalUsersPatch invokes configInternalUsersPatch operation.
+//
+// All fields are optional. A redacted password retains the previous password.
+//
+// PATCH /v3/config/internal-users/patch/{id}
+func (c *Client) ConfigInternalUsersPatch(ctx context.Context, request *OptionalAuthInternalUser, params ConfigInternalUsersPatchParams) (ConfigInternalUsersPatchRes, error) {
+	res, err := c.sendConfigInternalUsersPatch(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendConfigInternalUsersPatch(ctx context.Context, request *OptionalAuthInternalUser, params ConfigInternalUsersPatchParams) (res ConfigInternalUsersPatchRes, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if err := request.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/v3/config/internal-users/patch/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "PATCH", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeConfigInternalUsersPatchRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeConfigInternalUsersPatchResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ConfigInternalUsersReplace invokes configInternalUsersReplace operation.
+//
+// Missing fields reset to their zero values. A redacted password retains the previous password.
+//
+// POST /v3/config/internal-users/replace/{id}
+func (c *Client) ConfigInternalUsersReplace(ctx context.Context, request *AuthInternalUser, params ConfigInternalUsersReplaceParams) (ConfigInternalUsersReplaceRes, error) {
+	res, err := c.sendConfigInternalUsersReplace(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendConfigInternalUsersReplace(ctx context.Context, request *AuthInternalUser, params ConfigInternalUsersReplaceParams) (res ConfigInternalUsersReplaceRes, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if err := request.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/v3/config/internal-users/replace/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeConfigInternalUsersReplaceRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeConfigInternalUsersReplaceResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -842,6 +1322,23 @@ func (c *Client) sendConfigPathsList(ctx context.Context, params ConfigPathsList
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.ItemsPerPage.Get(); ok {
 				return e.EncodeValue(conv.IntToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "search" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "search",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Search.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
 			}
 			return nil
 		}); err != nil {
@@ -1891,6 +2388,23 @@ func (c *Client) sendPathsList(ctx context.Context, params PathsListParams) (res
 			return res, errors.Wrap(err, "encode query")
 		}
 	}
+	{
+		// Encode "search" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "search",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Search.Get(); ok {
+				return e.EncodeValue(conv.StringToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
 	u.RawQuery = q.Values().Encode()
 
 	r, err := ht.NewRequest(ctx, "GET", u)
@@ -1912,6 +2426,174 @@ func (c *Client) sendPathsList(ctx context.Context, params PathsListParams) (res
 	}()
 
 	result, err := decodePathsListResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// PathsReadersGet invokes pathsReadersGet operation.
+//
+// Returns a reader of a path.
+//
+// GET /v3/paths/readers/get
+func (c *Client) PathsReadersGet(ctx context.Context, params PathsReadersGetParams) (PathsReadersGetRes, error) {
+	res, err := c.sendPathsReadersGet(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendPathsReadersGet(ctx context.Context, params PathsReadersGetParams) (res PathsReadersGetRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/v3/paths/readers/get"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "id" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "id",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			return e.EncodeValue(conv.StringToString(params.ID))
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "path" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "path",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			return e.EncodeValue(conv.StringToString(params.Path))
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodePathsReadersGetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// PathsReadersList invokes pathsReadersList operation.
+//
+// Returns all readers of a path.
+//
+// GET /v3/paths/readers/list
+func (c *Client) PathsReadersList(ctx context.Context, params PathsReadersListParams) (PathsReadersListRes, error) {
+	res, err := c.sendPathsReadersList(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendPathsReadersList(ctx context.Context, params PathsReadersListParams) (res PathsReadersListRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/v3/paths/readers/list"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	q := uri.NewQueryEncoder()
+	{
+		// Encode "path" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "path",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			return e.EncodeValue(conv.StringToString(params.Path))
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "page" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "page",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.Page.Get(); ok {
+				return e.EncodeValue(conv.IntToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	{
+		// Encode "itemsPerPage" parameter.
+		cfg := uri.QueryParameterEncodingConfig{
+			Name:    "itemsPerPage",
+			Style:   uri.QueryStyleForm,
+			Explode: true,
+		}
+
+		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
+			if val, ok := params.ItemsPerPage.Get(); ok {
+				return e.EncodeValue(conv.IntToString(val))
+			}
+			return nil
+		}); err != nil {
+			return res, errors.Wrap(err, "encode query")
+		}
+	}
+	u.RawQuery = q.Values().Encode()
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodePathsReadersListResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -2660,6 +3342,67 @@ func (c *Client) sendRtspConnsGet(ctx context.Context, params RtspConnsGetParams
 	return result, nil
 }
 
+// RtspConnsKick invokes rtspConnsKick operation.
+//
+// Kicks out an RTSP connection from the server.
+//
+// POST /v3/rtsp/conns/kick/{id}
+func (c *Client) RtspConnsKick(ctx context.Context, params RtspConnsKickParams) (RtspConnsKickRes, error) {
+	res, err := c.sendRtspConnsKick(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendRtspConnsKick(ctx context.Context, params RtspConnsKickParams) (res RtspConnsKickRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/v3/rtsp/conns/kick/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeRtspConnsKickResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // RtspConnsList invokes rtspConnsList operation.
 //
 // Returns all RTSP connections.
@@ -2996,6 +3739,67 @@ func (c *Client) sendRtspsConnsGet(ctx context.Context, params RtspsConnsGetPara
 	}()
 
 	result, err := decodeRtspsConnsGetResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// RtspsConnsKick invokes rtspsConnsKick operation.
+//
+// Kicks out an RTSPS connection from the server.
+//
+// POST /v3/rtsps/conns/kick/{id}
+func (c *Client) RtspsConnsKick(ctx context.Context, params RtspsConnsKickParams) (RtspsConnsKickRes, error) {
+	res, err := c.sendRtspsConnsKick(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendRtspsConnsKick(ctx context.Context, params RtspsConnsKickParams) (res RtspsConnsKickRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/v3/rtsps/conns/kick/"
+	{
+		// Encode "id" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "id",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.StringToString(params.ID))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeRtspsConnsKickResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

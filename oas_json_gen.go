@@ -485,82 +485,6 @@ func (s *AuthMethod) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes ConfigGlobalGetBadRequest as json.
-func (s *ConfigGlobalGetBadRequest) Encode(e *jx.Encoder) {
-	unwrapped := (*Error)(s)
-
-	unwrapped.Encode(e)
-}
-
-// Decode decodes ConfigGlobalGetBadRequest from json.
-func (s *ConfigGlobalGetBadRequest) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode ConfigGlobalGetBadRequest to nil")
-	}
-	var unwrapped Error
-	if err := func() error {
-		if err := unwrapped.Decode(d); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		return errors.Wrap(err, "alias")
-	}
-	*s = ConfigGlobalGetBadRequest(unwrapped)
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *ConfigGlobalGetBadRequest) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ConfigGlobalGetBadRequest) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes ConfigGlobalGetInternalServerError as json.
-func (s *ConfigGlobalGetInternalServerError) Encode(e *jx.Encoder) {
-	unwrapped := (*Error)(s)
-
-	unwrapped.Encode(e)
-}
-
-// Decode decodes ConfigGlobalGetInternalServerError from json.
-func (s *ConfigGlobalGetInternalServerError) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode ConfigGlobalGetInternalServerError to nil")
-	}
-	var unwrapped Error
-	if err := func() error {
-		if err := unwrapped.Decode(d); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		return errors.Wrap(err, "alias")
-	}
-	*s = ConfigGlobalGetInternalServerError(unwrapped)
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *ConfigGlobalGetInternalServerError) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ConfigGlobalGetInternalServerError) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode encodes ConfigGlobalSetBadRequest as json.
 func (s *ConfigGlobalSetBadRequest) Encode(e *jx.Encoder) {
 	unwrapped := (*Error)(s)
@@ -637,17 +561,17 @@ func (s *ConfigGlobalSetInternalServerError) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes ConfigPathDefaultsGetBadRequest as json.
-func (s *ConfigPathDefaultsGetBadRequest) Encode(e *jx.Encoder) {
+// Encode encodes ConfigInternalUsersAddBadRequest as json.
+func (s *ConfigInternalUsersAddBadRequest) Encode(e *jx.Encoder) {
 	unwrapped := (*Error)(s)
 
 	unwrapped.Encode(e)
 }
 
-// Decode decodes ConfigPathDefaultsGetBadRequest from json.
-func (s *ConfigPathDefaultsGetBadRequest) Decode(d *jx.Decoder) error {
+// Decode decodes ConfigInternalUsersAddBadRequest from json.
+func (s *ConfigInternalUsersAddBadRequest) Decode(d *jx.Decoder) error {
 	if s == nil {
-		return errors.New("invalid: unable to decode ConfigPathDefaultsGetBadRequest to nil")
+		return errors.New("invalid: unable to decode ConfigInternalUsersAddBadRequest to nil")
 	}
 	var unwrapped Error
 	if err := func() error {
@@ -658,34 +582,34 @@ func (s *ConfigPathDefaultsGetBadRequest) Decode(d *jx.Decoder) error {
 	}(); err != nil {
 		return errors.Wrap(err, "alias")
 	}
-	*s = ConfigPathDefaultsGetBadRequest(unwrapped)
+	*s = ConfigInternalUsersAddBadRequest(unwrapped)
 	return nil
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s *ConfigPathDefaultsGetBadRequest) MarshalJSON() ([]byte, error) {
+func (s *ConfigInternalUsersAddBadRequest) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ConfigPathDefaultsGetBadRequest) UnmarshalJSON(data []byte) error {
+func (s *ConfigInternalUsersAddBadRequest) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
 
-// Encode encodes ConfigPathDefaultsGetInternalServerError as json.
-func (s *ConfigPathDefaultsGetInternalServerError) Encode(e *jx.Encoder) {
+// Encode encodes ConfigInternalUsersAddInternalServerError as json.
+func (s *ConfigInternalUsersAddInternalServerError) Encode(e *jx.Encoder) {
 	unwrapped := (*Error)(s)
 
 	unwrapped.Encode(e)
 }
 
-// Decode decodes ConfigPathDefaultsGetInternalServerError from json.
-func (s *ConfigPathDefaultsGetInternalServerError) Decode(d *jx.Decoder) error {
+// Decode decodes ConfigInternalUsersAddInternalServerError from json.
+func (s *ConfigInternalUsersAddInternalServerError) Decode(d *jx.Decoder) error {
 	if s == nil {
-		return errors.New("invalid: unable to decode ConfigPathDefaultsGetInternalServerError to nil")
+		return errors.New("invalid: unable to decode ConfigInternalUsersAddInternalServerError to nil")
 	}
 	var unwrapped Error
 	if err := func() error {
@@ -696,19 +620,551 @@ func (s *ConfigPathDefaultsGetInternalServerError) Decode(d *jx.Decoder) error {
 	}(); err != nil {
 		return errors.Wrap(err, "alias")
 	}
-	*s = ConfigPathDefaultsGetInternalServerError(unwrapped)
+	*s = ConfigInternalUsersAddInternalServerError(unwrapped)
 	return nil
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s *ConfigPathDefaultsGetInternalServerError) MarshalJSON() ([]byte, error) {
+func (s *ConfigInternalUsersAddInternalServerError) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ConfigPathDefaultsGetInternalServerError) UnmarshalJSON(data []byte) error {
+func (s *ConfigInternalUsersAddInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ConfigInternalUsersDeleteBadRequest as json.
+func (s *ConfigInternalUsersDeleteBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes ConfigInternalUsersDeleteBadRequest from json.
+func (s *ConfigInternalUsersDeleteBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConfigInternalUsersDeleteBadRequest to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = ConfigInternalUsersDeleteBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ConfigInternalUsersDeleteBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConfigInternalUsersDeleteBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ConfigInternalUsersDeleteInternalServerError as json.
+func (s *ConfigInternalUsersDeleteInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes ConfigInternalUsersDeleteInternalServerError from json.
+func (s *ConfigInternalUsersDeleteInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConfigInternalUsersDeleteInternalServerError to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = ConfigInternalUsersDeleteInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ConfigInternalUsersDeleteInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConfigInternalUsersDeleteInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ConfigInternalUsersDeleteNotFound as json.
+func (s *ConfigInternalUsersDeleteNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes ConfigInternalUsersDeleteNotFound from json.
+func (s *ConfigInternalUsersDeleteNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConfigInternalUsersDeleteNotFound to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = ConfigInternalUsersDeleteNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ConfigInternalUsersDeleteNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConfigInternalUsersDeleteNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ConfigInternalUsersGetBadRequest as json.
+func (s *ConfigInternalUsersGetBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes ConfigInternalUsersGetBadRequest from json.
+func (s *ConfigInternalUsersGetBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConfigInternalUsersGetBadRequest to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = ConfigInternalUsersGetBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ConfigInternalUsersGetBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConfigInternalUsersGetBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ConfigInternalUsersGetInternalServerError as json.
+func (s *ConfigInternalUsersGetInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes ConfigInternalUsersGetInternalServerError from json.
+func (s *ConfigInternalUsersGetInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConfigInternalUsersGetInternalServerError to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = ConfigInternalUsersGetInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ConfigInternalUsersGetInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConfigInternalUsersGetInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ConfigInternalUsersGetNotFound as json.
+func (s *ConfigInternalUsersGetNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes ConfigInternalUsersGetNotFound from json.
+func (s *ConfigInternalUsersGetNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConfigInternalUsersGetNotFound to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = ConfigInternalUsersGetNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ConfigInternalUsersGetNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConfigInternalUsersGetNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ConfigInternalUsersListBadRequest as json.
+func (s *ConfigInternalUsersListBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes ConfigInternalUsersListBadRequest from json.
+func (s *ConfigInternalUsersListBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConfigInternalUsersListBadRequest to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = ConfigInternalUsersListBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ConfigInternalUsersListBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConfigInternalUsersListBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ConfigInternalUsersListInternalServerError as json.
+func (s *ConfigInternalUsersListInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes ConfigInternalUsersListInternalServerError from json.
+func (s *ConfigInternalUsersListInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConfigInternalUsersListInternalServerError to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = ConfigInternalUsersListInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ConfigInternalUsersListInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConfigInternalUsersListInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ConfigInternalUsersPatchBadRequest as json.
+func (s *ConfigInternalUsersPatchBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes ConfigInternalUsersPatchBadRequest from json.
+func (s *ConfigInternalUsersPatchBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConfigInternalUsersPatchBadRequest to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = ConfigInternalUsersPatchBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ConfigInternalUsersPatchBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConfigInternalUsersPatchBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ConfigInternalUsersPatchInternalServerError as json.
+func (s *ConfigInternalUsersPatchInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes ConfigInternalUsersPatchInternalServerError from json.
+func (s *ConfigInternalUsersPatchInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConfigInternalUsersPatchInternalServerError to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = ConfigInternalUsersPatchInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ConfigInternalUsersPatchInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConfigInternalUsersPatchInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ConfigInternalUsersPatchNotFound as json.
+func (s *ConfigInternalUsersPatchNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes ConfigInternalUsersPatchNotFound from json.
+func (s *ConfigInternalUsersPatchNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConfigInternalUsersPatchNotFound to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = ConfigInternalUsersPatchNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ConfigInternalUsersPatchNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConfigInternalUsersPatchNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ConfigInternalUsersReplaceBadRequest as json.
+func (s *ConfigInternalUsersReplaceBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes ConfigInternalUsersReplaceBadRequest from json.
+func (s *ConfigInternalUsersReplaceBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConfigInternalUsersReplaceBadRequest to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = ConfigInternalUsersReplaceBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ConfigInternalUsersReplaceBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConfigInternalUsersReplaceBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ConfigInternalUsersReplaceInternalServerError as json.
+func (s *ConfigInternalUsersReplaceInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes ConfigInternalUsersReplaceInternalServerError from json.
+func (s *ConfigInternalUsersReplaceInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConfigInternalUsersReplaceInternalServerError to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = ConfigInternalUsersReplaceInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ConfigInternalUsersReplaceInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConfigInternalUsersReplaceInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ConfigInternalUsersReplaceNotFound as json.
+func (s *ConfigInternalUsersReplaceNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes ConfigInternalUsersReplaceNotFound from json.
+func (s *ConfigInternalUsersReplaceNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ConfigInternalUsersReplaceNotFound to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = ConfigInternalUsersReplaceNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *ConfigInternalUsersReplaceNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ConfigInternalUsersReplaceNotFound) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -2089,13 +2545,9 @@ func (s *GlobalConf) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-		if s.ApiAllowOrigins != nil {
+		if s.ApiAllowOrigins.Set {
 			e.FieldStart("apiAllowOrigins")
-			e.ArrStart()
-			for _, elem := range s.ApiAllowOrigins {
-				e.Str(elem)
-			}
-			e.ArrEnd()
+			s.ApiAllowOrigins.Encode(e)
 		}
 	}
 	{
@@ -2397,13 +2849,9 @@ func (s *GlobalConf) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-		if s.MetricsAllowOrigins != nil {
+		if s.MetricsAllowOrigins.Set {
 			e.FieldStart("metricsAllowOrigins")
-			e.ArrStart()
-			for _, elem := range s.MetricsAllowOrigins {
-				e.Str(elem)
-			}
-			e.ArrEnd()
+			s.MetricsAllowOrigins.Encode(e)
 		}
 	}
 	{
@@ -2607,13 +3055,9 @@ func (s *GlobalConf) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-		if s.PprofAllowOrigins != nil {
+		if s.PprofAllowOrigins.Set {
 			e.FieldStart("pprofAllowOrigins")
-			e.ArrStart()
-			for _, elem := range s.PprofAllowOrigins {
-				e.Str(elem)
-			}
-			e.ArrEnd()
+			s.PprofAllowOrigins.Encode(e)
 		}
 	}
 	{
@@ -2859,6 +3303,18 @@ func (s *GlobalConf) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.ServerCert.Set {
+			e.FieldStart("serverCert")
+			s.ServerCert.Encode(e)
+		}
+	}
+	{
+		if s.ServerKey.Set {
+			e.FieldStart("serverKey")
+			s.ServerKey.Encode(e)
+		}
+	}
+	{
 		if s.Srt.Set {
 			e.FieldStart("srt")
 			s.Srt.Encode(e)
@@ -2868,6 +3324,12 @@ func (s *GlobalConf) encodeFields(e *jx.Encoder) {
 		if s.SrtAddress.Set {
 			e.FieldStart("srtAddress")
 			s.SrtAddress.Encode(e)
+		}
+	}
+	{
+		if s.SrtMinLatency.Set {
+			e.FieldStart("srtMinLatency")
+			s.SrtMinLatency.Encode(e)
 		}
 	}
 	{
@@ -2898,6 +3360,12 @@ func (s *GlobalConf) encodeFields(e *jx.Encoder) {
 		if s.UdpReadBufferSize.Set {
 			e.FieldStart("udpReadBufferSize")
 			s.UdpReadBufferSize.Encode(e)
+		}
+	}
+	{
+		if s.UdpWriteBufferSize.Set {
+			e.FieldStart("udpWriteBufferSize")
+			s.UdpWriteBufferSize.Encode(e)
 		}
 	}
 	{
@@ -3076,7 +3544,7 @@ func (s *GlobalConf) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfGlobalConf = [150]string{
+var jsonFieldsNameOfGlobalConf = [154]string{
 	0:   "api",
 	1:   "apiAddress",
 	2:   "apiAllowOrigin",
@@ -3195,38 +3663,42 @@ var jsonFieldsNameOfGlobalConf = [150]string{
 	115: "runOnConnect",
 	116: "runOnConnectRestart",
 	117: "runOnDisconnect",
-	118: "srt",
-	119: "srtAddress",
-	120: "srtcpAddress",
-	121: "srtpAddress",
-	122: "sysLogPrefix",
-	123: "udpMaxPayloadSize",
-	124: "udpReadBufferSize",
-	125: "webrtc",
-	126: "webrtcAdditionalHosts",
-	127: "webrtcAddress",
-	128: "webrtcAllowOrigin",
-	129: "webrtcAllowOrigins",
-	130: "webrtcDisable",
-	131: "webrtcEncryption",
-	132: "webrtcHandshakeTimeout",
-	133: "webrtcICEHostNAT1To1IPs",
-	134: "webrtcICEServers",
-	135: "webrtcICEServers2",
-	136: "webrtcICETCPMuxAddress",
-	137: "webrtcICEUDPMuxAddress",
-	138: "webrtcIPsFromInterfaces",
-	139: "webrtcIPsFromInterfacesExcludeList",
-	140: "webrtcIPsFromInterfacesList",
-	141: "webrtcLocalTCPAddress",
-	142: "webrtcLocalUDPAddress",
-	143: "webrtcSTUNGatherTimeout",
-	144: "webrtcServerCert",
-	145: "webrtcServerKey",
-	146: "webrtcTrackGatherTimeout",
-	147: "webrtcTrustedProxies",
-	148: "writeQueueSize",
-	149: "writeTimeout",
+	118: "serverCert",
+	119: "serverKey",
+	120: "srt",
+	121: "srtAddress",
+	122: "srtMinLatency",
+	123: "srtcpAddress",
+	124: "srtpAddress",
+	125: "sysLogPrefix",
+	126: "udpMaxPayloadSize",
+	127: "udpReadBufferSize",
+	128: "udpWriteBufferSize",
+	129: "webrtc",
+	130: "webrtcAdditionalHosts",
+	131: "webrtcAddress",
+	132: "webrtcAllowOrigin",
+	133: "webrtcAllowOrigins",
+	134: "webrtcDisable",
+	135: "webrtcEncryption",
+	136: "webrtcHandshakeTimeout",
+	137: "webrtcICEHostNAT1To1IPs",
+	138: "webrtcICEServers",
+	139: "webrtcICEServers2",
+	140: "webrtcICETCPMuxAddress",
+	141: "webrtcICEUDPMuxAddress",
+	142: "webrtcIPsFromInterfaces",
+	143: "webrtcIPsFromInterfacesExcludeList",
+	144: "webrtcIPsFromInterfacesList",
+	145: "webrtcLocalTCPAddress",
+	146: "webrtcLocalUDPAddress",
+	147: "webrtcSTUNGatherTimeout",
+	148: "webrtcServerCert",
+	149: "webrtcServerKey",
+	150: "webrtcTrackGatherTimeout",
+	151: "webrtcTrustedProxies",
+	152: "writeQueueSize",
+	153: "writeTimeout",
 }
 
 // Decode decodes GlobalConf from json.
@@ -3269,17 +3741,8 @@ func (s *GlobalConf) Decode(d *jx.Decoder) error {
 			}
 		case "apiAllowOrigins":
 			if err := func() error {
-				s.ApiAllowOrigins = make([]string, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem string
-					v, err := d.Str()
-					elem = string(v)
-					if err != nil {
-						return err
-					}
-					s.ApiAllowOrigins = append(s.ApiAllowOrigins, elem)
-					return nil
-				}); err != nil {
+				s.ApiAllowOrigins.Reset()
+				if err := s.ApiAllowOrigins.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -3793,17 +4256,8 @@ func (s *GlobalConf) Decode(d *jx.Decoder) error {
 			}
 		case "metricsAllowOrigins":
 			if err := func() error {
-				s.MetricsAllowOrigins = make([]string, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem string
-					v, err := d.Str()
-					elem = string(v)
-					if err != nil {
-						return err
-					}
-					s.MetricsAllowOrigins = append(s.MetricsAllowOrigins, elem)
-					return nil
-				}); err != nil {
+				s.MetricsAllowOrigins.Reset()
+				if err := s.MetricsAllowOrigins.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -4157,17 +4611,8 @@ func (s *GlobalConf) Decode(d *jx.Decoder) error {
 			}
 		case "pprofAllowOrigins":
 			if err := func() error {
-				s.PprofAllowOrigins = make([]string, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem string
-					v, err := d.Str()
-					elem = string(v)
-					if err != nil {
-						return err
-					}
-					s.PprofAllowOrigins = append(s.PprofAllowOrigins, elem)
-					return nil
-				}); err != nil {
+				s.PprofAllowOrigins.Reset()
+				if err := s.PprofAllowOrigins.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -4585,6 +5030,26 @@ func (s *GlobalConf) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"runOnDisconnect\"")
 			}
+		case "serverCert":
+			if err := func() error {
+				s.ServerCert.Reset()
+				if err := s.ServerCert.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"serverCert\"")
+			}
+		case "serverKey":
+			if err := func() error {
+				s.ServerKey.Reset()
+				if err := s.ServerKey.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"serverKey\"")
+			}
 		case "srt":
 			if err := func() error {
 				s.Srt.Reset()
@@ -4604,6 +5069,16 @@ func (s *GlobalConf) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"srtAddress\"")
+			}
+		case "srtMinLatency":
+			if err := func() error {
+				s.SrtMinLatency.Reset()
+				if err := s.SrtMinLatency.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"srtMinLatency\"")
 			}
 		case "srtcpAddress":
 			if err := func() error {
@@ -4654,6 +5129,16 @@ func (s *GlobalConf) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"udpReadBufferSize\"")
+			}
+		case "udpWriteBufferSize":
+			if err := func() error {
+				s.UdpWriteBufferSize.Reset()
+				if err := s.UdpWriteBufferSize.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"udpWriteBufferSize\"")
 			}
 		case "webrtc":
 			if err := func() error {
@@ -5337,6 +5822,12 @@ func (s *HLSSession) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.ExpiresAt.Set {
+			e.FieldStart("expiresAt")
+			s.ExpiresAt.Encode(e)
+		}
+	}
+	{
 		if s.ID.Set {
 			e.FieldStart("id")
 			s.ID.Encode(e)
@@ -5386,16 +5877,17 @@ func (s *HLSSession) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfHLSSession = [9]string{
+var jsonFieldsNameOfHLSSession = [10]string{
 	0: "created",
-	1: "id",
-	2: "isCDN",
-	3: "outboundBytes",
-	4: "path",
-	5: "query",
-	6: "remoteAddr",
-	7: "user",
-	8: "userAgent",
+	1: "expiresAt",
+	2: "id",
+	3: "isCDN",
+	4: "outboundBytes",
+	5: "path",
+	6: "query",
+	7: "remoteAddr",
+	8: "user",
+	9: "userAgent",
 }
 
 // Decode decodes HLSSession from json.
@@ -5415,6 +5907,16 @@ func (s *HLSSession) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"created\"")
+			}
+		case "expiresAt":
+			if err := func() error {
+				s.ExpiresAt.Reset()
+				if err := s.ExpiresAt.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"expiresAt\"")
 			}
 		case "id":
 			if err := func() error {
@@ -6244,6 +6746,366 @@ func (s *Info) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode implements json.Marshaler.
+func (s *InternalUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *InternalUser) encodeFields(e *jx.Encoder) {
+	{
+		if s.ID.Set {
+			e.FieldStart("id")
+			s.ID.Encode(e)
+		}
+	}
+	{
+		if s.Ips != nil {
+			e.FieldStart("ips")
+			e.ArrStart()
+			for _, elem := range s.Ips {
+				e.Str(elem)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
+		if s.Pass.Set {
+			e.FieldStart("pass")
+			s.Pass.Encode(e)
+		}
+	}
+	{
+		if s.Permissions != nil {
+			e.FieldStart("permissions")
+			e.ArrStart()
+			for _, elem := range s.Permissions {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
+		if s.Pos.Set {
+			e.FieldStart("pos")
+			s.Pos.Encode(e)
+		}
+	}
+	{
+		if s.User.Set {
+			e.FieldStart("user")
+			s.User.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfInternalUser = [6]string{
+	0: "id",
+	1: "ips",
+	2: "pass",
+	3: "permissions",
+	4: "pos",
+	5: "user",
+}
+
+// Decode decodes InternalUser from json.
+func (s *InternalUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode InternalUser to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			if err := func() error {
+				s.ID.Reset()
+				if err := s.ID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "ips":
+			if err := func() error {
+				s.Ips = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Ips = append(s.Ips, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"ips\"")
+			}
+		case "pass":
+			if err := func() error {
+				s.Pass.Reset()
+				if err := s.Pass.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"pass\"")
+			}
+		case "permissions":
+			if err := func() error {
+				s.Permissions = make([]AuthInternalUserPermission, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem AuthInternalUserPermission
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.Permissions = append(s.Permissions, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"permissions\"")
+			}
+		case "pos":
+			if err := func() error {
+				s.Pos.Reset()
+				if err := s.Pos.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"pos\"")
+			}
+		case "user":
+			if err := func() error {
+				s.User.Reset()
+				if err := s.User.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"user\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode InternalUser")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *InternalUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *InternalUser) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *InternalUserAddRes) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *InternalUserAddRes) encodeFields(e *jx.Encoder) {
+	{
+		if s.ID.Set {
+			e.FieldStart("id")
+			s.ID.Encode(e)
+		}
+	}
+	{
+		if s.Status.Set {
+			e.FieldStart("status")
+			s.Status.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfInternalUserAddRes = [2]string{
+	0: "id",
+	1: "status",
+}
+
+// Decode decodes InternalUserAddRes from json.
+func (s *InternalUserAddRes) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode InternalUserAddRes to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			if err := func() error {
+				s.ID.Reset()
+				if err := s.ID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "status":
+			if err := func() error {
+				s.Status.Reset()
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode InternalUserAddRes")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *InternalUserAddRes) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *InternalUserAddRes) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *InternalUserList) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *InternalUserList) encodeFields(e *jx.Encoder) {
+	{
+		if s.ItemCount.Set {
+			e.FieldStart("itemCount")
+			s.ItemCount.Encode(e)
+		}
+	}
+	{
+		if s.Items != nil {
+			e.FieldStart("items")
+			e.ArrStart()
+			for _, elem := range s.Items {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
+		if s.PageCount.Set {
+			e.FieldStart("pageCount")
+			s.PageCount.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfInternalUserList = [3]string{
+	0: "itemCount",
+	1: "items",
+	2: "pageCount",
+}
+
+// Decode decodes InternalUserList from json.
+func (s *InternalUserList) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode InternalUserList to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "itemCount":
+			if err := func() error {
+				s.ItemCount.Reset()
+				if err := s.ItemCount.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"itemCount\"")
+			}
+		case "items":
+			if err := func() error {
+				s.Items = make([]InternalUser, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem InternalUser
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.Items = append(s.Items, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"items\"")
+			}
+		case "pageCount":
+			if err := func() error {
+				s.PageCount.Reset()
+				if err := s.PageCount.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"pageCount\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode InternalUserList")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *InternalUserList) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *InternalUserList) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes LogDestination as json.
 func (s LogDestination) Encode(e *jx.Encoder) {
 	e.Str(string(s))
@@ -6346,6 +7208,12 @@ func (s *MoQSession) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.ExpiresAt.Set {
+			e.FieldStart("expiresAt")
+			s.ExpiresAt.Encode(e)
+		}
+	}
+	{
 		if s.ID.Set {
 			e.FieldStart("id")
 			s.ID.Encode(e)
@@ -6394,6 +7262,12 @@ func (s *MoQSession) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.User.Set {
+			e.FieldStart("user")
+			s.User.Encode(e)
+		}
+	}
+	{
 		if s.UserAgent.Set {
 			e.FieldStart("userAgent")
 			s.UserAgent.Encode(e)
@@ -6407,18 +7281,20 @@ func (s *MoQSession) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfMoQSession = [11]string{
+var jsonFieldsNameOfMoQSession = [13]string{
 	0:  "created",
-	1:  "id",
-	2:  "inboundBytes",
-	3:  "outboundBytes",
-	4:  "path",
-	5:  "query",
-	6:  "remoteAddr",
-	7:  "state",
-	8:  "transport",
-	9:  "userAgent",
-	10: "version",
+	1:  "expiresAt",
+	2:  "id",
+	3:  "inboundBytes",
+	4:  "outboundBytes",
+	5:  "path",
+	6:  "query",
+	7:  "remoteAddr",
+	8:  "state",
+	9:  "transport",
+	10: "user",
+	11: "userAgent",
+	12: "version",
 }
 
 // Decode decodes MoQSession from json.
@@ -6438,6 +7314,16 @@ func (s *MoQSession) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"created\"")
+			}
+		case "expiresAt":
+			if err := func() error {
+				s.ExpiresAt.Reset()
+				if err := s.ExpiresAt.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"expiresAt\"")
 			}
 		case "id":
 			if err := func() error {
@@ -6518,6 +7404,16 @@ func (s *MoQSession) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"transport\"")
+			}
+		case "user":
+			if err := func() error {
+				s.User.Reset()
+				if err := s.User.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"user\"")
 			}
 		case "userAgent":
 			if err := func() error {
@@ -6737,6 +7633,12 @@ func (s *MoQVersion) Decode(d *jx.Decoder) error {
 		*s = MoQVersionMoqt18
 	case MoQVersionMoqt19:
 		*s = MoQVersionMoqt19
+	case MoQVersionMoqt20:
+		*s = MoQVersionMoqt20
+	case MoQVersionMoqt21:
+		*s = MoQVersionMoqt21
+	case MoQVersionMoqt22:
+		*s = MoQVersionMoqt22
 	default:
 		*s = MoQVersion(v)
 	}
@@ -7184,6 +8086,9 @@ func (o *OptAlwaysAvailableTrackCodec) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAlwaysAvailableTrackCodec) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7191,6 +8096,10 @@ func (s OptAlwaysAvailableTrackCodec) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAlwaysAvailableTrackCodec) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAlwaysAvailableTrackCodec{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7217,6 +8126,9 @@ func (o *OptAuthAction) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAuthAction) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7224,6 +8136,10 @@ func (s OptAuthAction) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAuthAction) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAuthAction{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7250,6 +8166,9 @@ func (o *OptAuthMethod) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAuthMethod) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7257,6 +8176,10 @@ func (s OptAuthMethod) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAuthMethod) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAuthMethod{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7285,6 +8208,9 @@ func (o *OptBool) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptBool) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7292,6 +8218,10 @@ func (s OptBool) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptBool) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptBool{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7318,6 +8248,9 @@ func (o *OptEncryption) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptEncryption) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7325,6 +8258,10 @@ func (s OptEncryption) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptEncryption) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptEncryption{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7351,6 +8288,9 @@ func (o *OptErrorStatus) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptErrorStatus) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7358,6 +8298,10 @@ func (s OptErrorStatus) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptErrorStatus) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptErrorStatus{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7386,6 +8330,9 @@ func (o *OptFloat64) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptFloat64) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7393,6 +8340,10 @@ func (s OptFloat64) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptFloat64) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptFloat64{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7419,6 +8370,9 @@ func (o *OptForwardDestProtocol) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptForwardDestProtocol) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7426,6 +8380,10 @@ func (s OptForwardDestProtocol) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptForwardDestProtocol) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptForwardDestProtocol{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7452,6 +8410,9 @@ func (o *OptForwardDestState) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptForwardDestState) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7459,6 +8420,10 @@ func (s OptForwardDestState) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptForwardDestState) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptForwardDestState{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7485,6 +8450,9 @@ func (o *OptForwardDestType) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptForwardDestType) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7492,6 +8460,10 @@ func (s OptForwardDestType) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptForwardDestType) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptForwardDestType{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7518,6 +8490,9 @@ func (o *OptHLSVariant) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptHLSVariant) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7525,6 +8500,10 @@ func (s OptHLSVariant) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptHLSVariant) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptHLSVariant{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7553,6 +8532,9 @@ func (o *OptInt64) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptInt64) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7560,6 +8542,10 @@ func (s OptInt64) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptInt64) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptInt64{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7586,6 +8572,9 @@ func (o *OptLogLevel) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptLogLevel) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7593,6 +8582,10 @@ func (s OptLogLevel) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptLogLevel) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptLogLevel{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7619,6 +8612,9 @@ func (o *OptMoQSessionState) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptMoQSessionState) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7626,6 +8622,10 @@ func (s OptMoQSessionState) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptMoQSessionState) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptMoQSessionState{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7652,6 +8652,9 @@ func (o *OptMoQVersion) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptMoQVersion) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7659,6 +8662,74 @@ func (s OptMoQVersion) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptMoQVersion) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptMoQVersion{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes []AuthInternalUserPermission as json.
+func (o OptNilAuthInternalUserPermissionArray) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	if o.Null {
+		e.Null()
+		return
+	}
+	e.ArrStart()
+	for _, elem := range o.Value {
+		elem.Encode(e)
+	}
+	e.ArrEnd()
+}
+
+// Decode decodes []AuthInternalUserPermission from json.
+func (o *OptNilAuthInternalUserPermissionArray) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptNilAuthInternalUserPermissionArray to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v []AuthInternalUserPermission
+		o.Value = v
+		o.Set = true
+		o.Null = true
+		return nil
+	}
+	o.Set = true
+	o.Null = false
+	o.Value = make([]AuthInternalUserPermission, 0)
+	if err := d.Arr(func(d *jx.Decoder) error {
+		var elem AuthInternalUserPermission
+		if err := elem.Decode(d); err != nil {
+			return err
+		}
+		o.Value = append(o.Value, elem)
+		return nil
+	}); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptNilAuthInternalUserPermissionArray) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptNilAuthInternalUserPermissionArray) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7703,6 +8774,9 @@ func (o *OptNilBool) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilBool) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7752,6 +8826,9 @@ func (o *OptNilEncryption) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilEncryption) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7759,6 +8836,60 @@ func (s OptNilEncryption) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptNilEncryption) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes float64 as json.
+func (o OptNilFloat64) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	if o.Null {
+		e.Null()
+		return
+	}
+	e.Float64(float64(o.Value))
+}
+
+// Decode decodes float64 from json.
+func (o *OptNilFloat64) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptNilFloat64 to nil")
+	}
+	if d.Next() == jx.Null {
+		if err := d.Null(); err != nil {
+			return err
+		}
+
+		var v float64
+		o.Value = v
+		o.Set = true
+		o.Null = true
+		return nil
+	}
+	o.Set = true
+	o.Null = false
+	v, err := d.Float64()
+	if err != nil {
+		return err
+	}
+	o.Value = float64(v)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptNilFloat64) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptNilFloat64) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7801,6 +8932,9 @@ func (o *OptNilForwardDestTypeSpecific) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilForwardDestTypeSpecific) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7862,6 +8996,9 @@ func (o *OptNilGlobalConfProtocolsItemArray) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilGlobalConfProtocolsItemArray) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7913,6 +9050,9 @@ func (o *OptNilInt64) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilInt64) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7962,6 +9102,9 @@ func (o *OptNilPathSource) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilPathSource) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8011,6 +9154,9 @@ func (o *OptNilPathTrackCodecProps) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilPathTrackCodecProps) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8072,6 +9218,9 @@ func (o *OptNilRTSPAuthMethodArray) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilRTSPAuthMethodArray) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8121,6 +9270,9 @@ func (o *OptNilRTSPTransport) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilRTSPTransport) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8170,6 +9322,9 @@ func (o *OptNilRecordFormat) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilRecordFormat) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8219,6 +9374,9 @@ func (o *OptNilStaticSourceTypeSpecific) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilStaticSourceTypeSpecific) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8270,6 +9428,9 @@ func (o *OptNilString) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilString) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8333,6 +9494,9 @@ func (o *OptNilStringArray) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilStringArray) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8384,6 +9548,9 @@ func (o *OptNilUUID) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilUUID) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8435,6 +9602,9 @@ func (o *OptNilUint64) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilUint64) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8468,6 +9638,9 @@ func (o *OptOKStatus) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptOKStatus) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8475,6 +9648,10 @@ func (s OptOKStatus) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptOKStatus) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptOKStatus{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8501,6 +9678,9 @@ func (o *OptPathConfForwardDest) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptPathConfForwardDest) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8508,6 +9688,10 @@ func (s OptPathConfForwardDest) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptPathConfForwardDest) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptPathConfForwardDest{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8534,6 +9718,9 @@ func (o *OptPathReaderType) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptPathReaderType) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8541,6 +9728,10 @@ func (s OptPathReaderType) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptPathReaderType) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptPathReaderType{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8567,6 +9758,9 @@ func (o *OptPathSourceType) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptPathSourceType) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8574,6 +9768,10 @@ func (s OptPathSourceType) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptPathSourceType) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptPathSourceType{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8600,6 +9798,9 @@ func (o *OptPathTrackCodec) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptPathTrackCodec) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8607,6 +9808,10 @@ func (s OptPathTrackCodec) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptPathTrackCodec) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptPathTrackCodec{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8633,6 +9838,9 @@ func (o *OptRTMPConnState) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptRTMPConnState) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8640,6 +9848,10 @@ func (s OptRTMPConnState) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptRTMPConnState) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptRTMPConnState{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8666,6 +9878,9 @@ func (o *OptRTSPRangeType) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptRTSPRangeType) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8673,6 +9888,10 @@ func (s OptRTSPRangeType) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptRTSPRangeType) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptRTSPRangeType{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8699,6 +9918,9 @@ func (o *OptRTSPSessionState) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptRTSPSessionState) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8706,6 +9928,10 @@ func (s OptRTSPSessionState) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptRTSPSessionState) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptRTSPSessionState{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8732,6 +9958,9 @@ func (o *OptRTSPTransport) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptRTSPTransport) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8739,6 +9968,10 @@ func (s OptRTSPTransport) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptRTSPTransport) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptRTSPTransport{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8765,6 +9998,9 @@ func (o *OptRecordFormat) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptRecordFormat) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8772,6 +10008,10 @@ func (s OptRecordFormat) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptRecordFormat) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptRecordFormat{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8798,6 +10038,9 @@ func (o *OptSRTConnState) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptSRTConnState) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8805,6 +10048,10 @@ func (s OptSRTConnState) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptSRTConnState) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptSRTConnState{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8831,6 +10078,9 @@ func (o *OptStaticSourceState) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptStaticSourceState) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8838,6 +10088,10 @@ func (s OptStaticSourceState) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptStaticSourceState) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptStaticSourceState{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8866,6 +10120,9 @@ func (o *OptString) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptString) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8873,6 +10130,10 @@ func (s OptString) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptString) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptString{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8901,6 +10162,9 @@ func (o *OptUUID) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptUUID) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8908,6 +10172,10 @@ func (s OptUUID) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptUUID) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptUUID{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8936,6 +10204,9 @@ func (o *OptUint64) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptUint64) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8943,6 +10214,10 @@ func (s OptUint64) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptUint64) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptUint64{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8969,6 +10244,9 @@ func (o *OptWebRTCSessionState) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptWebRTCSessionState) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8976,6 +10254,124 @@ func (s OptWebRTCSessionState) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptWebRTCSessionState) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptWebRTCSessionState{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *OptionalAuthInternalUser) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *OptionalAuthInternalUser) encodeFields(e *jx.Encoder) {
+	{
+		if s.Ips.Set {
+			e.FieldStart("ips")
+			s.Ips.Encode(e)
+		}
+	}
+	{
+		if s.Pass.Set {
+			e.FieldStart("pass")
+			s.Pass.Encode(e)
+		}
+	}
+	{
+		if s.Permissions.Set {
+			e.FieldStart("permissions")
+			s.Permissions.Encode(e)
+		}
+	}
+	{
+		if s.User.Set {
+			e.FieldStart("user")
+			s.User.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfOptionalAuthInternalUser = [4]string{
+	0: "ips",
+	1: "pass",
+	2: "permissions",
+	3: "user",
+}
+
+// Decode decodes OptionalAuthInternalUser from json.
+func (s *OptionalAuthInternalUser) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode OptionalAuthInternalUser to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "ips":
+			if err := func() error {
+				s.Ips.Reset()
+				if err := s.Ips.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"ips\"")
+			}
+		case "pass":
+			if err := func() error {
+				s.Pass.Reset()
+				if err := s.Pass.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"pass\"")
+			}
+		case "permissions":
+			if err := func() error {
+				s.Permissions.Reset()
+				if err := s.Permissions.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"permissions\"")
+			}
+		case "user":
+			if err := func() error {
+				s.User.Reset()
+				if err := s.User.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"user\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode OptionalAuthInternalUser")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *OptionalAuthInternalUser) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptionalAuthInternalUser) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -9020,6 +10416,12 @@ func (s *Path) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.ForwardDestCount.Set {
+			e.FieldStart("forwardDestCount")
+			s.ForwardDestCount.Encode(e)
+		}
+	}
+	{
 		if s.InboundBytes.Set {
 			e.FieldStart("inboundBytes")
 			s.InboundBytes.Encode(e)
@@ -9056,6 +10458,12 @@ func (s *Path) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.ReaderCount.Set {
+			e.FieldStart("readerCount")
+			s.ReaderCount.Encode(e)
+		}
+	}
+	{
 		if s.Readers != nil {
 			e.FieldStart("readers")
 			e.ArrStart()
@@ -9075,6 +10483,12 @@ func (s *Path) encodeFields(e *jx.Encoder) {
 		if s.ReadyTime.Set {
 			e.FieldStart("readyTime")
 			s.ReadyTime.Encode(e)
+		}
+	}
+	{
+		if s.Recording.Set {
+			e.FieldStart("recording")
+			s.Recording.Encode(e)
 		}
 	}
 	{
@@ -9105,24 +10519,27 @@ func (s *Path) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfPath = [17]string{
+var jsonFieldsNameOfPath = [20]string{
 	0:  "available",
 	1:  "availableTime",
 	2:  "bytesReceived",
 	3:  "bytesSent",
 	4:  "confName",
-	5:  "inboundBytes",
-	6:  "inboundFramesInError",
-	7:  "name",
-	8:  "online",
-	9:  "onlineTime",
-	10: "outboundBytes",
-	11: "readers",
-	12: "ready",
-	13: "readyTime",
-	14: "source",
-	15: "tracks",
-	16: "tracks2",
+	5:  "forwardDestCount",
+	6:  "inboundBytes",
+	7:  "inboundFramesInError",
+	8:  "name",
+	9:  "online",
+	10: "onlineTime",
+	11: "outboundBytes",
+	12: "readerCount",
+	13: "readers",
+	14: "ready",
+	15: "readyTime",
+	16: "recording",
+	17: "source",
+	18: "tracks",
+	19: "tracks2",
 }
 
 // Decode decodes Path from json.
@@ -9182,6 +10599,16 @@ func (s *Path) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"confName\"")
+			}
+		case "forwardDestCount":
+			if err := func() error {
+				s.ForwardDestCount.Reset()
+				if err := s.ForwardDestCount.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"forwardDestCount\"")
 			}
 		case "inboundBytes":
 			if err := func() error {
@@ -9243,6 +10670,16 @@ func (s *Path) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"outboundBytes\"")
 			}
+		case "readerCount":
+			if err := func() error {
+				s.ReaderCount.Reset()
+				if err := s.ReaderCount.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"readerCount\"")
+			}
 		case "readers":
 			if err := func() error {
 				s.Readers = make([]PathReader, 0)
@@ -9279,6 +10716,16 @@ func (s *Path) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"readyTime\"")
+			}
+		case "recording":
+			if err := func() error {
+				s.Recording.Reset()
+				if err := s.Recording.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"recording\"")
 			}
 		case "source":
 			if err := func() error {
@@ -11824,6 +13271,114 @@ func (s *PathReader) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode implements json.Marshaler.
+func (s *PathReaderList) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *PathReaderList) encodeFields(e *jx.Encoder) {
+	{
+		if s.ItemCount.Set {
+			e.FieldStart("itemCount")
+			s.ItemCount.Encode(e)
+		}
+	}
+	{
+		if s.Items != nil {
+			e.FieldStart("items")
+			e.ArrStart()
+			for _, elem := range s.Items {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+	{
+		if s.PageCount.Set {
+			e.FieldStart("pageCount")
+			s.PageCount.Encode(e)
+		}
+	}
+}
+
+var jsonFieldsNameOfPathReaderList = [3]string{
+	0: "itemCount",
+	1: "items",
+	2: "pageCount",
+}
+
+// Decode decodes PathReaderList from json.
+func (s *PathReaderList) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode PathReaderList to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "itemCount":
+			if err := func() error {
+				s.ItemCount.Reset()
+				if err := s.ItemCount.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"itemCount\"")
+			}
+		case "items":
+			if err := func() error {
+				s.Items = make([]PathReader, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem PathReader
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.Items = append(s.Items, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"items\"")
+			}
+		case "pageCount":
+			if err := func() error {
+				s.PageCount.Reset()
+				if err := s.PageCount.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"pageCount\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode PathReaderList")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *PathReaderList) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *PathReaderList) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes PathReaderType as json.
 func (s PathReaderType) Encode(e *jx.Encoder) {
 	e.Str(string(s))
@@ -12652,6 +14207,234 @@ func (s *PathsListInternalServerError) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes PathsReadersGetBadRequest as json.
+func (s *PathsReadersGetBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes PathsReadersGetBadRequest from json.
+func (s *PathsReadersGetBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode PathsReadersGetBadRequest to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = PathsReadersGetBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *PathsReadersGetBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *PathsReadersGetBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes PathsReadersGetInternalServerError as json.
+func (s *PathsReadersGetInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes PathsReadersGetInternalServerError from json.
+func (s *PathsReadersGetInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode PathsReadersGetInternalServerError to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = PathsReadersGetInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *PathsReadersGetInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *PathsReadersGetInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes PathsReadersGetNotFound as json.
+func (s *PathsReadersGetNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes PathsReadersGetNotFound from json.
+func (s *PathsReadersGetNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode PathsReadersGetNotFound to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = PathsReadersGetNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *PathsReadersGetNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *PathsReadersGetNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes PathsReadersListBadRequest as json.
+func (s *PathsReadersListBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes PathsReadersListBadRequest from json.
+func (s *PathsReadersListBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode PathsReadersListBadRequest to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = PathsReadersListBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *PathsReadersListBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *PathsReadersListBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes PathsReadersListInternalServerError as json.
+func (s *PathsReadersListInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes PathsReadersListInternalServerError from json.
+func (s *PathsReadersListInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode PathsReadersListInternalServerError to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = PathsReadersListInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *PathsReadersListInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *PathsReadersListInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes PathsReadersListNotFound as json.
+func (s *PathsReadersListNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes PathsReadersListNotFound from json.
+func (s *PathsReadersListNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode PathsReadersListNotFound to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = PathsReadersListNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *PathsReadersListNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *PathsReadersListNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes PathsStaticSourcesGetBadRequest as json.
 func (s *PathsStaticSourcesGetBadRequest) Encode(e *jx.Encoder) {
 	unwrapped := (*Error)(s)
@@ -12794,6 +14577,12 @@ func (s *RTMPConn) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.ExpiresAt.Set {
+			e.FieldStart("expiresAt")
+			s.ExpiresAt.Encode(e)
+		}
+	}
+	{
 		if s.ID.Set {
 			e.FieldStart("id")
 			s.ID.Encode(e)
@@ -12855,20 +14644,21 @@ func (s *RTMPConn) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfRTMPConn = [13]string{
+var jsonFieldsNameOfRTMPConn = [14]string{
 	0:  "bytesReceived",
 	1:  "bytesSent",
 	2:  "created",
-	3:  "id",
-	4:  "inboundBytes",
-	5:  "outboundBytes",
-	6:  "outboundFramesDiscarded",
-	7:  "path",
-	8:  "query",
-	9:  "remoteAddr",
-	10: "state",
-	11: "user",
-	12: "userAgent",
+	3:  "expiresAt",
+	4:  "id",
+	5:  "inboundBytes",
+	6:  "outboundBytes",
+	7:  "outboundFramesDiscarded",
+	8:  "path",
+	9:  "query",
+	10: "remoteAddr",
+	11: "state",
+	12: "user",
+	13: "userAgent",
 }
 
 // Decode decodes RTMPConn from json.
@@ -12908,6 +14698,16 @@ func (s *RTMPConn) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"created\"")
+			}
+		case "expiresAt":
+			if err := func() error {
+				s.ExpiresAt.Reset()
+				if err := s.ExpiresAt.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"expiresAt\"")
 			}
 		case "id":
 			if err := func() error {
@@ -13612,6 +15412,12 @@ func (s *RTSPSession) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.ExpiresAt.Set {
+			e.FieldStart("expiresAt")
+			s.ExpiresAt.Encode(e)
+		}
+	}
+	{
 		if s.ID.Set {
 			e.FieldStart("id")
 			s.ID.Encode(e)
@@ -13774,6 +15580,18 @@ func (s *RTSPSession) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.TransportProfile.Set {
+			e.FieldStart("transportProfile")
+			s.TransportProfile.Encode(e)
+		}
+	}
+	{
+		if s.TransportProtocol.Set {
+			e.FieldStart("transportProtocol")
+			s.TransportProtocol.Encode(e)
+		}
+	}
+	{
 		if s.User.Set {
 			e.FieldStart("user")
 			s.User.Encode(e)
@@ -13787,40 +15605,43 @@ func (s *RTSPSession) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfRTSPSession = [33]string{
+var jsonFieldsNameOfRTSPSession = [36]string{
 	0:  "bytesReceived",
 	1:  "bytesSent",
 	2:  "conns",
 	3:  "created",
-	4:  "id",
-	5:  "inboundBytes",
-	6:  "inboundRTCPPackets",
-	7:  "inboundRTCPPacketsInError",
-	8:  "inboundRTPPackets",
-	9:  "inboundRTPPacketsInError",
-	10: "inboundRTPPacketsJitter",
-	11: "inboundRTPPacketsLost",
-	12: "outboundBytes",
-	13: "outboundRTCPPackets",
-	14: "outboundRTPPackets",
-	15: "outboundRTPPacketsDiscarded",
-	16: "outboundRTPPacketsReportedLost",
-	17: "path",
-	18: "profile",
-	19: "query",
-	20: "remoteAddr",
-	21: "rtcpPacketsInError",
-	22: "rtcpPacketsReceived",
-	23: "rtcpPacketsSent",
-	24: "rtpPacketsInError",
-	25: "rtpPacketsJitter",
-	26: "rtpPacketsLost",
-	27: "rtpPacketsReceived",
-	28: "rtpPacketsSent",
-	29: "state",
-	30: "transport",
-	31: "user",
-	32: "userAgent",
+	4:  "expiresAt",
+	5:  "id",
+	6:  "inboundBytes",
+	7:  "inboundRTCPPackets",
+	8:  "inboundRTCPPacketsInError",
+	9:  "inboundRTPPackets",
+	10: "inboundRTPPacketsInError",
+	11: "inboundRTPPacketsJitter",
+	12: "inboundRTPPacketsLost",
+	13: "outboundBytes",
+	14: "outboundRTCPPackets",
+	15: "outboundRTPPackets",
+	16: "outboundRTPPacketsDiscarded",
+	17: "outboundRTPPacketsReportedLost",
+	18: "path",
+	19: "profile",
+	20: "query",
+	21: "remoteAddr",
+	22: "rtcpPacketsInError",
+	23: "rtcpPacketsReceived",
+	24: "rtcpPacketsSent",
+	25: "rtpPacketsInError",
+	26: "rtpPacketsJitter",
+	27: "rtpPacketsLost",
+	28: "rtpPacketsReceived",
+	29: "rtpPacketsSent",
+	30: "state",
+	31: "transport",
+	32: "transportProfile",
+	33: "transportProtocol",
+	34: "user",
+	35: "userAgent",
 }
 
 // Decode decodes RTSPSession from json.
@@ -13879,6 +15700,16 @@ func (s *RTSPSession) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"created\"")
+			}
+		case "expiresAt":
+			if err := func() error {
+				s.ExpiresAt.Reset()
+				if err := s.ExpiresAt.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"expiresAt\"")
 			}
 		case "id":
 			if err := func() error {
@@ -14149,6 +15980,26 @@ func (s *RTSPSession) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"transport\"")
+			}
+		case "transportProfile":
+			if err := func() error {
+				s.TransportProfile.Reset()
+				if err := s.TransportProfile.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"transportProfile\"")
+			}
+		case "transportProtocol":
+			if err := func() error {
+				s.TransportProtocol.Reset()
+				if err := s.TransportProtocol.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"transportProtocol\"")
 			}
 		case "user":
 			if err := func() error {
@@ -14637,6 +16488,12 @@ func (s *RecordingSegment) Encode(e *jx.Encoder) {
 // encodeFields encodes fields.
 func (s *RecordingSegment) encodeFields(e *jx.Encoder) {
 	{
+		if s.Duration.Set {
+			e.FieldStart("duration")
+			s.Duration.Encode(e)
+		}
+	}
+	{
 		if s.Start.Set {
 			e.FieldStart("start")
 			s.Start.Encode(e)
@@ -14644,8 +16501,9 @@ func (s *RecordingSegment) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfRecordingSegment = [1]string{
-	0: "start",
+var jsonFieldsNameOfRecordingSegment = [2]string{
+	0: "duration",
+	1: "start",
 }
 
 // Decode decodes RecordingSegment from json.
@@ -14656,6 +16514,16 @@ func (s *RecordingSegment) Decode(d *jx.Decoder) error {
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
+		case "duration":
+			if err := func() error {
+				s.Duration.Reset()
+				if err := s.Duration.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"duration\"")
+			}
 		case "start":
 			if err := func() error {
 				s.Start.Reset()
@@ -15716,6 +17584,120 @@ func (s *RtspConnsGetNotFound) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes RtspConnsKickBadRequest as json.
+func (s *RtspConnsKickBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes RtspConnsKickBadRequest from json.
+func (s *RtspConnsKickBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode RtspConnsKickBadRequest to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = RtspConnsKickBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *RtspConnsKickBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *RtspConnsKickBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes RtspConnsKickInternalServerError as json.
+func (s *RtspConnsKickInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes RtspConnsKickInternalServerError from json.
+func (s *RtspConnsKickInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode RtspConnsKickInternalServerError to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = RtspConnsKickInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *RtspConnsKickInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *RtspConnsKickInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes RtspConnsKickNotFound as json.
+func (s *RtspConnsKickNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes RtspConnsKickNotFound from json.
+func (s *RtspConnsKickNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode RtspConnsKickNotFound to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = RtspConnsKickNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *RtspConnsKickNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *RtspConnsKickNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes RtspConnsListBadRequest as json.
 func (s *RtspConnsListBadRequest) Encode(e *jx.Encoder) {
 	unwrapped := (*Error)(s)
@@ -16206,6 +18188,120 @@ func (s *RtspsConnsGetNotFound) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *RtspsConnsGetNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes RtspsConnsKickBadRequest as json.
+func (s *RtspsConnsKickBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes RtspsConnsKickBadRequest from json.
+func (s *RtspsConnsKickBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode RtspsConnsKickBadRequest to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = RtspsConnsKickBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *RtspsConnsKickBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *RtspsConnsKickBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes RtspsConnsKickInternalServerError as json.
+func (s *RtspsConnsKickInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes RtspsConnsKickInternalServerError from json.
+func (s *RtspsConnsKickInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode RtspsConnsKickInternalServerError to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = RtspsConnsKickInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *RtspsConnsKickInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *RtspsConnsKickInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes RtspsConnsKickNotFound as json.
+func (s *RtspsConnsKickNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*Error)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes RtspsConnsKickNotFound from json.
+func (s *RtspsConnsKickNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode RtspsConnsKickNotFound to nil")
+	}
+	var unwrapped Error
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = RtspsConnsKickNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *RtspsConnsKickNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *RtspsConnsKickNotFound) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -16702,6 +18798,12 @@ func (s *SRTConn) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.ExpiresAt.Set {
+			e.FieldStart("expiresAt")
+			s.ExpiresAt.Encode(e)
+		}
+	}
+	{
 		if s.ID.Set {
 			e.FieldStart("id")
 			s.ID.Encode(e)
@@ -16967,7 +19069,7 @@ func (s *SRTConn) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfSRTConn = [61]string{
+var jsonFieldsNameOfSRTConn = [62]string{
 	0:  "byteMSS",
 	1:  "bytesAvailReceiveBuf",
 	2:  "bytesAvailSendBuf",
@@ -16985,50 +19087,51 @@ var jsonFieldsNameOfSRTConn = [61]string{
 	14: "bytesSent",
 	15: "bytesSentUnique",
 	16: "created",
-	17: "id",
-	18: "mbpsLinkCapacity",
-	19: "mbpsMaxBW",
-	20: "mbpsReceiveRate",
-	21: "mbpsSendRate",
-	22: "msRTT",
-	23: "msReceiveBuf",
-	24: "msReceiveTsbPdDelay",
-	25: "msSendBuf",
-	26: "msSendTsbPdDelay",
-	27: "outboundFramesDiscarded",
-	28: "packetsFlightSize",
-	29: "packetsFlowWindow",
-	30: "packetsReceiveBuf",
-	31: "packetsReceived",
-	32: "packetsReceivedACK",
-	33: "packetsReceivedAvgBelatedTime",
-	34: "packetsReceivedBelated",
-	35: "packetsReceivedDrop",
-	36: "packetsReceivedKM",
-	37: "packetsReceivedLoss",
-	38: "packetsReceivedLossRate",
-	39: "packetsReceivedNAK",
-	40: "packetsReceivedRetrans",
-	41: "packetsReceivedUndecrypt",
-	42: "packetsReceivedUnique",
-	43: "packetsReorderTolerance",
-	44: "packetsRetrans",
-	45: "packetsSendBuf",
-	46: "packetsSendDrop",
-	47: "packetsSendLoss",
-	48: "packetsSendLossRate",
-	49: "packetsSent",
-	50: "packetsSentACK",
-	51: "packetsSentKM",
-	52: "packetsSentNAK",
-	53: "packetsSentUnique",
-	54: "path",
-	55: "query",
-	56: "remoteAddr",
-	57: "state",
-	58: "usPacketsSendPeriod",
-	59: "usSndDuration",
-	60: "user",
+	17: "expiresAt",
+	18: "id",
+	19: "mbpsLinkCapacity",
+	20: "mbpsMaxBW",
+	21: "mbpsReceiveRate",
+	22: "mbpsSendRate",
+	23: "msRTT",
+	24: "msReceiveBuf",
+	25: "msReceiveTsbPdDelay",
+	26: "msSendBuf",
+	27: "msSendTsbPdDelay",
+	28: "outboundFramesDiscarded",
+	29: "packetsFlightSize",
+	30: "packetsFlowWindow",
+	31: "packetsReceiveBuf",
+	32: "packetsReceived",
+	33: "packetsReceivedACK",
+	34: "packetsReceivedAvgBelatedTime",
+	35: "packetsReceivedBelated",
+	36: "packetsReceivedDrop",
+	37: "packetsReceivedKM",
+	38: "packetsReceivedLoss",
+	39: "packetsReceivedLossRate",
+	40: "packetsReceivedNAK",
+	41: "packetsReceivedRetrans",
+	42: "packetsReceivedUndecrypt",
+	43: "packetsReceivedUnique",
+	44: "packetsReorderTolerance",
+	45: "packetsRetrans",
+	46: "packetsSendBuf",
+	47: "packetsSendDrop",
+	48: "packetsSendLoss",
+	49: "packetsSendLossRate",
+	50: "packetsSent",
+	51: "packetsSentACK",
+	52: "packetsSentKM",
+	53: "packetsSentNAK",
+	54: "packetsSentUnique",
+	55: "path",
+	56: "query",
+	57: "remoteAddr",
+	58: "state",
+	59: "usPacketsSendPeriod",
+	60: "usSndDuration",
+	61: "user",
 }
 
 // Decode decodes SRTConn from json.
@@ -17208,6 +19311,16 @@ func (s *SRTConn) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"created\"")
+			}
+		case "expiresAt":
+			if err := func() error {
+				s.ExpiresAt.Reset()
+				if err := s.ExpiresAt.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"expiresAt\"")
 			}
 		case "id":
 			if err := func() error {
@@ -18482,6 +20595,12 @@ func (s *WebRTCSession) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.ExpiresAt.Set {
+			e.FieldStart("expiresAt")
+			s.ExpiresAt.Encode(e)
+		}
+	}
+	{
 		if s.ID.Set {
 			e.FieldStart("id")
 			s.ID.Encode(e)
@@ -18633,35 +20752,36 @@ func (s *WebRTCSession) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfWebRTCSession = [28]string{
+var jsonFieldsNameOfWebRTCSession = [29]string{
 	0:  "bytesReceived",
 	1:  "bytesSent",
 	2:  "created",
-	3:  "id",
-	4:  "inboundBytes",
-	5:  "inboundRTCPPackets",
-	6:  "inboundRTPPackets",
-	7:  "inboundRTPPacketsJitter",
-	8:  "inboundRTPPacketsLost",
-	9:  "localCandidate",
-	10: "outboundBytes",
-	11: "outboundFramesDiscarded",
-	12: "outboundRTCPPackets",
-	13: "outboundRTPPackets",
-	14: "path",
-	15: "peerConnectionEstablished",
-	16: "query",
-	17: "remoteAddr",
-	18: "remoteCandidate",
-	19: "rtcpPacketsReceived",
-	20: "rtcpPacketsSent",
-	21: "rtpPacketsJitter",
-	22: "rtpPacketsLost",
-	23: "rtpPacketsReceived",
-	24: "rtpPacketsSent",
-	25: "state",
-	26: "user",
-	27: "userAgent",
+	3:  "expiresAt",
+	4:  "id",
+	5:  "inboundBytes",
+	6:  "inboundRTCPPackets",
+	7:  "inboundRTPPackets",
+	8:  "inboundRTPPacketsJitter",
+	9:  "inboundRTPPacketsLost",
+	10: "localCandidate",
+	11: "outboundBytes",
+	12: "outboundFramesDiscarded",
+	13: "outboundRTCPPackets",
+	14: "outboundRTPPackets",
+	15: "path",
+	16: "peerConnectionEstablished",
+	17: "query",
+	18: "remoteAddr",
+	19: "remoteCandidate",
+	20: "rtcpPacketsReceived",
+	21: "rtcpPacketsSent",
+	22: "rtpPacketsJitter",
+	23: "rtpPacketsLost",
+	24: "rtpPacketsReceived",
+	25: "rtpPacketsSent",
+	26: "state",
+	27: "user",
+	28: "userAgent",
 }
 
 // Decode decodes WebRTCSession from json.
@@ -18701,6 +20821,16 @@ func (s *WebRTCSession) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"created\"")
+			}
+		case "expiresAt":
+			if err := func() error {
+				s.ExpiresAt.Reset()
+				if err := s.ExpiresAt.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"expiresAt\"")
 			}
 		case "id":
 			if err := func() error {
