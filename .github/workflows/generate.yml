@@ -1,0 +1,47 @@
+name: generate
+
+on:
+  push:
+    branches:
+      - main
+      - renovate/**
+    tags:
+      - v*
+    paths-ignore:
+      - "**.md"
+  pull_request:
+    paths-ignore:
+      - "**.md"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: generated code is up to date
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    env:
+      # Use only the tools the action installs below.
+      MISE_TASK_RUN_AUTO_INSTALL: "false"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: "go:github.com/ogen-go/ogen/cmd/ogen"
+      - name: Generate code
+        run: mise run generate
+      - name: Tidy Go modules
+        run: mise run go:mod:tidy
+      - name: Check for changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Generated code or go.mod files are out of date. Run 'mise run generate' and 'mise run go:mod:tidy', then commit the result."
+            git status --short
+            git --no-pager diff --stat
+            exit 1
+          fi
