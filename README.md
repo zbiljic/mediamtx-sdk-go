@@ -98,7 +98,7 @@ mise run go:lint
 
 ## Requirements
 
-- Go 1.25 or later
+- Go 1.26 or later
 - MediaMTX server with API enabled
 
 ## Contributing
@@ -120,6 +120,15 @@ Common development tasks are available through `mise`:
 - `mise run go:lint`: Lint the source code.
 - `mise run generate`: Regenerate SDK code.
 - `mise run pre-commit`: Run formatters and linters.
+
+CI checks that the generated code and `go.mod` files are up to date. After a
+MediaMTX or ogen update, regenerate the code and tidy the modules, then commit
+the result:
+
+```sh
+mise run generate
+mise run go:mod:tidy
+```
 
 ## License
 
