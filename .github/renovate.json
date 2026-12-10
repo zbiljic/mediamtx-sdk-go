@@ -40,7 +40,7 @@
     {
       "description": ["Update Go dependencies"],
       "matchManagers": ["gomod"],
-      "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"]
+      "postUpdateOptions": ["gomodTidy", "gomodTidyAll", "gomodUpdateImportPaths"]
     },
     {
       "description": ["Ignore project dependencies"],
