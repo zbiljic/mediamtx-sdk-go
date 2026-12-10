@@ -4,7 +4,8 @@ depends = ["mediamtx:openapi"]
 run = '''
   set -e
   # Go 1.27 exposes json.RawMessage as an alias, which ogen cannot load.
-  GOTOOLCHAIN=go1.25.0 ogen \
+  # +auto follows a newer go directive in go.mod, which ogen updates raise.
+  GOTOOLCHAIN=go1.26.0+auto ogen \
     -loglevel warn \
     -clean \
     -config .config/ogen.yml \
